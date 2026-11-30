@@ -91,6 +91,17 @@ $("#case").innerHTML=`
     </aside>
   </div>
 
+  ${cs.character?`<section class="case-character" aria-labelledby="characterTitle">
+    <div class="shell">
+      <p class="eyebrow">Character</p>
+      <h2 id="characterTitle">Meet ${cs.character.name}</h2>
+      <p class="case-character-text">${cs.character.text}</p>
+      <ul class="turnaround">${cs.character.turnaround.map(([src,label])=>`<li><img src="${src}" alt="${cs.character.name}, ${label.toLowerCase()} view" loading="lazy" decoding="async"><span>${label}</span></li>`).join("")}</ul>
+      <h3>Expressions</h3>
+      <ul class="expressions" id="expressions">${cs.character.expressions.map(([src,label])=>`<li><img src="${src}" alt="${cs.character.name}, ${label.toLowerCase()}" loading="lazy" decoding="async"><span>${label}</span></li>`).join("")}</ul>
+    </div>
+  </section>`:""}
+
   <nav class="shell case-nav" aria-label="More projects">
     <a href="project.html?p=${prev.slug}"><span>← Previous project</span>${prev.title}</a>
     <a href="project.html?p=${next.slug}"><span>Next project →</span>${next.title}</a>
@@ -135,6 +146,9 @@ if(media.length>1){
     if(e.key==="ArrowRight")show(shot+1);
   });
 }
+// the expression strip scrolls under a mouse drag as well as a finger
+if($("#expressions"))dragScroll($("#expressions"));
+
 // click a clip to pause or play it (a swipe across it doesn't count)
 let downX=0;
 video.addEventListener("pointerdown",e=>downX=e.clientX);

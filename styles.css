@@ -714,3 +714,35 @@ h2{letter-spacing:-.025em}
 
 /* concept sketches: no forced minimum height on small phones (it pushed the page sideways at 320px) */
 @media (max-width:640px){.concept-sketches button{min-height:0}}
+
+/* ===== Mascot character section on case studies ===== */
+.case-character{padding:64px 0;background:var(--surface);border-block:1px solid var(--line)}
+.case-character h2{font-size:clamp(30px,4vw,48px)}
+.case-character-text{max-width:62ch;margin:14px 0 32px;color:var(--muted);font-size:17px}
+.case-character h3{margin:40px 0 14px;color:var(--muted);font:700 13px var(--body);letter-spacing:.1em;text-transform:uppercase}
+.turnaround,.expressions{list-style:none;margin:0;padding:0;display:flex;gap:16px}
+.turnaround{justify-content:space-between;align-items:end;flex-wrap:wrap}
+.turnaround li,.expressions li{display:grid;justify-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:600}
+.turnaround img{height:clamp(220px,32vw,400px);width:auto}
+.expressions{overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px;cursor:grab}
+.expressions::-webkit-scrollbar{display:none}
+.expressions.is-dragging{cursor:grabbing;user-select:none}
+.expressions li{flex:0 0 auto;padding:14px 16px 10px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)}
+.expressions img{height:170px;width:auto;pointer-events:none}
+@media (max-width:640px){
+  .turnaround{justify-content:center}
+  .turnaround li{flex:0 0 calc(50% - 8px)}
+  .turnaround img{height:240px}
+  .expressions img{height:130px}
+}
+
+/* poster cards in the behind-the-scenes strip */
+.reel-image{display:block;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#111;transition:transform .3s,box-shadow .3s}
+.reel-image img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}
+.reel-card:hover .reel-image{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.reel-card[data-tag="Poster"] .reel-tag{background:var(--ink);color:var(--bg)}
+
+/* 404 with the Spotter */
+.not-found{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.not-found-mascot{height:clamp(220px,30vw,340px);width:auto}
+@media (max-width:640px){.not-found{grid-template-columns:1fr;gap:16px}.not-found-mascot{height:200px}}

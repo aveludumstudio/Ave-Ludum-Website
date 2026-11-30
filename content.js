@@ -19,7 +19,12 @@ work:[
   approach:"A networked Unity session built on Netcode for GameObjects that players join with a code. Each machine has its own controls and a cab view, spotters walk the yard on foot, and everyone can talk with push-to-talk voice or send hand signals from a gesture wheel. The yard is shown in snow and in rain.",
   features:["Drive a dump truck, a wheel loader and a backhoe","First-person cab view","Load rocks with the loader and tip them from the dump truck","Join a shared session with a join code, up to 4 players so far","Push-to-talk voice chat between players","Spotters send hand signals from a gesture wheel","Snow and rain, with mud building up on the vehicles"],
   statusNote:"In progress and ready for testing. The PC build runs multiplayer sessions with up to 4 concurrent players so far.",
-  contribution:"Built in-house by Ave Ludum as a prototype. It can be adapted into the simulator a client needs: different vehicles, equipment, sites or training procedures."
+  contribution:"Built in-house by Ave Ludum as a prototype. It can be adapted into the simulator a client needs: different vehicles, equipment, sites or training procedures.",
+  // mascot shown in its own section on the case study: a turnaround and an expression sheet
+  character:{name:"The Spotter",
+   text:"The face of AVELS: a spotter in a hard hat and hi-vis vest with a radio on the belt, the role players take on foot when they guide the machines in. We use the character on posters, flyers and in our promo material.",
+   turnaround:[["assets/avels/spotter/spotter-front.webp","Front"],["assets/avels/spotter/spotter-three-quarter.webp","Three-quarter"],["assets/avels/spotter/spotter-side.webp","Side"],["assets/avels/spotter/spotter-back.webp","Back"]],
+   expressions:[["assets/avels/spotter/spotter-cheer.webp","Cheering"],["assets/avels/spotter/spotter-thumbs-up.webp","Thumbs up"],["assets/avels/spotter/spotter-surprised.webp","Surprised"],["assets/avels/spotter/spotter-thinking.webp","Thinking"],["assets/avels/spotter/spotter-panic.webp","Panicking"],["assets/avels/spotter/spotter-jump.webp","Jumping"],["assets/avels/spotter/spotter-wink.webp","Wink"]]}
  },
  gallery:[
   {video:"assets/avels/avels-loading.mp4",image:"assets/avels/avels-loading.webp",alt:"A wheel loader raises its bucket over a dump truck",caption:"Loading the dump truck with a wheel loader."},
@@ -189,7 +194,7 @@ team:{
   ]
  }
 },
-// "Behind the scenes" reel: short portrait clips. tag is "Pitch" or "Studio";
+// "Behind the scenes" reel: short portrait clips, or images (no "video"). tag is "Pitch", "Studio" or "Poster";
 // "image" is the poster frame shown before a clip plays.
 reel:[
  {tag:"Pitch",video:"assets/studio-life/pitch-title.mp4",image:"assets/studio-life/pitch-title.webp",caption:"Opening the Legend of Toakala pitch."},
@@ -201,7 +206,9 @@ reel:[
  {tag:"Studio",video:"assets/studio-life/studio-notebook.mp4",image:"assets/studio-life/studio-notebook.webp",caption:"Scene notes and level layouts, sketched by hand."},
  {tag:"Studio",video:"assets/studio-life/studio-terrain.mp4",image:"assets/studio-life/studio-terrain.webp",caption:"Painting terrain in Unity."},
  {tag:"Studio",video:"assets/studio-life/studio-edit.mp4",image:"assets/studio-life/studio-edit.webp",caption:"Cutting a Legend of Toakala video."},
- {tag:"Studio",video:"assets/studio-life/studio-blockout.mp4",image:"assets/studio-life/studio-blockout.webp",caption:"Blocking out a village in Blender."}
+ {tag:"Studio",video:"assets/studio-life/studio-blockout.mp4",image:"assets/studio-life/studio-blockout.webp",caption:"Blocking out a village in Blender."},
+ {tag:"Poster",image:"assets/posters/poster-we-build-worlds.webp",caption:"Studio poster: we build worlds you can play.",alt:"Ave Ludum poster with the Toakala, Pilah-Pilah and Spotter mascots and the line We Build Worlds You Can Play"},
+ {tag:"Poster",image:"assets/posters/poster-build-day.webp",caption:"Comic poster: deadline day at the studio.",alt:"Comic poster of the Spotter panicking that the build is due today while the Toakala mascot asks for one more level"}
 ],
 studioCopy:[
 "Ave Ludum Studio is an independent game development and interactive technology studio dedicated to transforming ideas into engaging digital experiences.",

@@ -67,7 +67,8 @@ const syncWorkCarousel=carousel($("#workGrid"),$("#workPrev"),$("#workNext"),$("
 // Behind the scenes: portrait clips that play while they're on screen
 $("#reel").innerHTML=c.reel.map(r=>`
   <li class="reel-card" data-tag="${r.tag}">
-    <video muted loop playsinline preload="none" poster="${r.image}" src="${r.video}" aria-label="${r.caption}"></video>
+    ${r.video?`<video muted loop playsinline preload="none" poster="${r.image}" src="${r.video}" aria-label="${r.caption}"></video>`
+      :`<a class="reel-image" href="${r.image}" target="_blank" rel="noopener" aria-label="${r.alt} (opens full size)"><img src="${r.image}" alt="${r.alt}" loading="lazy" decoding="async"></a>`}
     <span class="reel-tag">${r.tag}</span>
     <p>${r.caption}</p>
   </li>`).join("");
