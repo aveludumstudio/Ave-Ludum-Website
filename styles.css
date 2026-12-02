@@ -746,3 +746,20 @@ h2{letter-spacing:-.025em}
 .not-found{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
 .not-found-mascot{height:clamp(220px,30vw,340px);width:auto}
 @media (max-width:640px){.not-found{grid-template-columns:1fr;gap:16px}.not-found-mascot{height:200px}}
+
+/* ===== Build downloads and development history on case studies ===== */
+.case-download{display:grid;gap:8px;justify-items:start;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.case-download p{margin:0;color:var(--muted);font-size:13px}
+.case-history{padding:16px 0 64px}
+.case-history h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:24px}
+.history-list{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--line);display:grid;gap:34px}
+.history-list>li{position:relative}
+.history-list>li::before{content:"";position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.history-list>li:last-child::before{background:var(--accent)}
+.history-list h3{font-size:20px;margin-bottom:4px}
+.history-list p{margin:0;color:var(--muted);max-width:62ch}
+.history-images{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.history-images a{display:block;border-radius:10px;overflow:hidden;background:var(--line)}
+.history-images img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s}
+.history-images a:hover img{transform:scale(1.04)}
+@media (max-width:900px){.history-images{grid-template-columns:repeat(2,minmax(0,1fr))}}

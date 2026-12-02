@@ -8,6 +8,7 @@ window.siteContent={
 //   features: list of what users can do in it
 //   statusNote: a line about where the project is now
 //   contribution: what Ave Ludum did on it
+// download: {url,label,note} adds a download button for the builds; history: earlier versions, as a timeline
 //   feedback: {quote, source}, only real client feedback for this project
 // gallery items are pictures, or short clips when they have "video" ("image" is the clip's poster).
 work:[
@@ -35,7 +36,8 @@ work:[
   {image:"assets/avels/avels-snowy-yard.webp",alt:"Trucks, a trailer and wheel loaders parked in a snowy yard between brick warehouses",caption:"The yard under snow."},
   {image:"assets/avels/avels-loaders.webp",alt:"A backhoe and a wheel loader covered in snow beside a dump truck",caption:"Backhoe, wheel loader and dump truck."},
   {image:"assets/avels/avels-rain-truck.webp",alt:"A mud-covered dump truck in the rain outside a brick warehouse",caption:"Rain, and a mud-caked dump truck."}
- ]},
+ ],
+ download:{url:"https://drive.google.com/drive/folders/1TjiPRXwP9OKJ9XArWmsLdgOOZfr-V0xW",label:"Download the PC Build",note:"Test builds on Google Drive, about 500 MB each."}},
 {slug:"the-legend-of-toakala",title:"The Legend of Toakala",type:"Mobile folklore adventure",category:"Games",kind:"Original IP",status:"In development",image:"assets/toakala/tk-explore.webp",
  description:"Our original mobile game: a 3D adventure that retells the Toa Kala folktale from Maros, South Sulawesi, as something you can walk through and play.",
  role:"Game development, level design, narrative, 3D",stack:["Unity 6","C#","Mobile (Android)"],
@@ -60,6 +62,14 @@ work:[
   {image:"assets/toakala/tk-title.webp",alt:"The Legend of Toa Kala title screen with Play, About and Quit",caption:"Title screen."},
   {image:"assets/concept-toakala-lakeside.webp",alt:"Greyscale painting of a long-haired figure standing by a lake, with butterflies and karst hills behind",caption:"Concept painting: lakeside."},
   {image:"assets/concept-toakala-village-gate.webp",alt:"Greyscale painting of a torch-lit stone archway leading into a jungle village",caption:"Concept painting: village gate."}
+ ],
+ download:{url:"https://drive.google.com/drive/folders/1d7qOhticNHD8DcrLeY-77zpdPRn7REie",label:"Download the Builds",note:"Android APKs on Google Drive; the latest is about 56 MB."},
+ history:[
+  {label:"Version 1 · Aug 2026",text:"Levels blocked out in Unity from the paper routes, and a first, more realistic art direction.",
+   images:[["assets/toakala/history/v1-layout.webp","A top-down blockout of a level in the Unity editor"],["assets/toakala/history/v1-blockout.webp","Grey rock blockout with a river and markers in the Unity editor"],["assets/toakala/history/v1-forest.webp","A woman in red standing in a sunlit forest clearing"],["assets/toakala/history/v1-village.webp","Wooden houses at the edge of a forest at dusk"]]},
+  {label:"Version 2",text:"Levels 1 to 3 playable from start to finish, with quests, dialogue, guards and painted cutscenes, in a darker look.",
+   images:[["assets/toakala/history/v2-dialogue.webp","Toakala talking with a character in a dark forest, with portraits"],["assets/toakala/history/v2-village-path.webp","A torch-lit path toward a village at night"],["assets/toakala/history/v2-guard.webp","A stone guard in the forest"],["assets/toakala/history/v2-python.webp","Dialogue with Ular Sanca, a python, in the jungle"]]},
+  {label:"Version 3 · Nov 2026 · current",text:"The move to mobile: a new art style, touch controls and quests built around local heritage, shown in the gallery above."}
  ]},
 {slug:"supermarket-vr",title:"Supermarket VR",type:"VR training simulator",category:"VR / XR",kind:"Client project",status:"Delivered",image:"assets/project-supermarket-vr.webp",
  description:"A VR recreation of a client's supermarket, built so staff can practise checkout and customer service before they ever stand at a real till.",
@@ -94,17 +104,40 @@ work:[
   {video:"assets/pilah-bumi/pilah-storage.mp4",image:"assets/pilah-bumi/pilah-storage.webp",alt:"A storage grid holding oranges and bananas",caption:"The storage inventory."},
   {video:"assets/pilah-bumi/pilah-complete.mp4",image:"assets/pilah-bumi/pilah-complete.webp",alt:"A Complete banner after the last item is sorted",caption:"Clearing the area completes the task."},
   {image:"assets/project-pilah-bumi.webp",alt:"Pilah Bumi title screen with Play and Quit buttons beside two bins",caption:"Title screen."},
-  {image:"assets/pilah-bumi/pilah-night.webp",alt:"The neighbourhood at night under street lights",caption:"The neighbourhood at night."}
+  {image:"assets/pilah-bumi/pilah-night.webp",alt:"The neighbourhood at night under street lights",caption:"The neighbourhood at night."},
+  {image:"assets/pilah-bumi/pilah-pause-menu.webp",alt:"The pause menu over the neighbourhood, with the organic waste objective and a coin counter",caption:"Pause menu, objective and coins."},
+  {image:"assets/pilah-bumi/pilah-bin-model.webp",alt:"A green wheelie bin model with its lid open in the Unity editor",caption:"Bin model with an opening lid."},
+  {image:"assets/pilah-bumi/pilah-litter-model.webp",alt:"A snack box litter model selected in the Unity editor",caption:"One of the litter models."},
+  {video:"assets/pilah-bumi/pilah-prototype.mp4",image:"assets/pilah-bumi/pilah-prototype.webp",alt:"Litter dropped into a green bin on a flat test level",caption:"An early prototype of the sorting loop."}
+ ],
+ download:{url:"https://drive.google.com/drive/folders/1eCK0wS3wiIBuDtM-Z4oGA5fGgqcExwP1",label:"Download the Builds",note:"Android APK and PC builds on Google Drive, about 50–75 MB."},
+ // earlier versions, shown as a short timeline under the case study
+ history:[
+  {label:"Prototype",text:"Early tests of the sorting loop on a flat test level, including one with VR hands.",
+   images:[["assets/pilah-bumi/pilah-prototype.webp","An early prototype: litter dropped into a green bin on a flat test level"],["assets/pilah-bumi/pilah-vr-prototype.webp","An early prototype with VR hands in front of three bins"]]},
+  {label:"Base game",text:"The complete mobile game: a free-roam neighbourhood to clean up, shown in the gallery above."},
+  {label:"Island expansion · in progress",text:"A new island map, proposed to a client."}
  ]},
-{slug:"mini-dungeon",title:"Mini Dungeon",type:"Mobile roguelite",category:"Games",kind:"In-house",image:"assets/project-mini-dungeon.webp",
- description:"A top-down, survivors-style roguelite with procedurally generated maps. Our in-house mobile project.",
- role:"Gameplay systems, procedural generation",stack:["Unity","C#","Mobile"],
+{slug:"mini-dungeon",title:"Mini Dungeon",type:"Mobile roguelite",category:"Games",kind:"In-house",image:"assets/mini-dungeon/md-combat.webp",
+ description:"A top-down, survivors-style roguelite with procedurally generated maps. Our in-house mobile project, built as Mini Dungeons: Fantasy Blast.",
+ role:"Gameplay systems, procedural generation",stack:["Unity","C#","Mobile (Android)"],
  caseStudy:{
   challenge:"Make a mobile roguelite where each run plays out differently.",
-  approach:"Procedurally generated maps in a top-down, survivors-style format.",
-  features:["Top-down, survivors-style play","Procedurally generated maps","Built for mobile"],
+  approach:"Procedurally generated rooms in a top-down, survivors-style format, played with twin-stick touch controls.",
+  features:["Choose a hero on the character select screen","Twin-stick touch controls","Top-down, survivors-style combat","Procedurally generated rooms","Health bar and score","Built for mobile"],
   contribution:"An in-house project: gameplay systems and procedural generation by Ave Ludum."
- }},
+ },
+ gallery:[
+  {image:"assets/mini-dungeon/md-combat.webp",alt:"A hero in a purple dungeon arena with two on-screen joysticks and a health bar",caption:"Combat with twin-stick touch controls."},
+  {image:"assets/mini-dungeon/md-combat-effects.webp",alt:"Spell effects and enemies in a dungeon room",caption:"Spell effects in a crowded room."},
+  {image:"assets/mini-dungeon/md-title.webp",alt:"Title screen reading Fantasy Blast Mini Dungeons with Play and Exit buttons",caption:"Title screen."},
+  {image:"assets/mini-dungeon/md-hero-elf.webp",alt:"An elf archer on the character select screen",caption:"Character select."},
+  {image:"assets/mini-dungeon/md-hero-ice.webp",alt:"An ice character on the character select screen",caption:"Another hero to choose."},
+  {image:"assets/mini-dungeon/md-dungeon.webp",alt:"A stone dungeon room seen from above",caption:"A dungeon room."},
+  {image:"assets/mini-dungeon/md-rooms-editor.webp",alt:"Connected dungeon rooms seen from above in the Unity editor",caption:"Generated rooms, seen in the editor."},
+  {image:"assets/project-mini-dungeon.webp",alt:"Mini Dungeon gameplay",caption:"An earlier screenshot."}
+ ],
+ download:{url:"https://drive.google.com/drive/folders/1UfICRwj0HR9mk-7W5q8EUhHk2FcIY2Wm",label:"Download for Android",note:"APK on Google Drive, about 47 MB."}},
 {slug:"mager-ar",title:"MAGER AR",type:"Augmented reality",category:"AR",kind:"Community project",status:"Completed",image:"assets/project-mager-ar.webp",
  description:"Stickers and keychains for the Makassar Game Developer community that come to life when you point a phone at them.",
  role:"AR app, 3D models",stack:["Unity","AR"],

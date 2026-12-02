@@ -83,6 +83,10 @@ $("#case").innerHTML=`
         <div><dt>Our role</dt><dd>${p.role}</dd></div>
         <div><dt>Built with</dt><dd>${p.stack.join(", ")}</dd></div>
       </dl>
+      ${p.download?`<div class="case-download">
+        <a class="button button-ghost" href="${p.download.url}" target="_blank" rel="noopener">${p.download.label} ↗</a>
+        <p>${p.download.note}</p>
+      </div>`:""}
       <div class="case-cta">
         <p>${isOriginal?"Have a story or idea you'd like to turn into a game?":"Need something like this for your team or clients?"}</p>
         <a class="button" href="index.html?type=${encodeURIComponent(p.category==="Games"?"Game Development":p.category==="3D"?"Interactive 3D Application":"VR / Simulation")}#contact">${isOriginal?"Discuss Your Idea":"Start a Similar Project"}</a>
@@ -90,6 +94,16 @@ $("#case").innerHTML=`
       </div>
     </aside>
   </div>
+
+  ${p.history?`<section class="shell case-history" aria-labelledby="historyTitle">
+    <p class="eyebrow">How it evolved</p>
+    <h2 id="historyTitle">Development history</h2>
+    <ol class="history-list">${p.history.map(h=>`<li>
+      <h3>${h.label}</h3>
+      <p>${h.text}</p>
+      ${h.images?`<ul class="history-images">${h.images.map(([src,alt])=>`<li><a href="${src}" target="_blank" rel="noopener" aria-label="${alt} (opens full size)"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></a></li>`).join("")}</ul>`:""}
+    </li>`).join("")}</ol>
+  </section>`:""}
 
   ${cs.character?`<section class="case-character" aria-labelledby="characterTitle">
     <div class="shell">
