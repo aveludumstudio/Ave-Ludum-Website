@@ -17,15 +17,15 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/logo-ave-ludum.png">
-<meta name="theme-color" content="#f6f4ef" id="themeColor">
+<meta name="theme-color" content="#fbf6ea" id="themeColor">
 <script>
 // Set the theme before first paint so dark-mode visitors don't get a white flash.
 try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Karla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Gochi+Hand&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/avels/avels-loading.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261202-1">
+<link rel="stylesheet" href="styles.css?v=20261208-1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -60,30 +60,36 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
 </nav>
 
 <main id="main">
-<section class="hero shell chapter" id="top" data-title="Intro">
-  <div class="hero-copy">
-    <p class="eyebrow">Game &amp; interactive technology studio · Makassar, Indonesia</p>
-    <h1>Build Beyond Imagination.</h1>
-    <p class="hero-sub">We turn ideas into interactive experiences.</p>
-    <p class="lead">From playable game prototypes and immersive 3D environments to educational applications and VR simulations, Ave Ludum Studio creates digital experiences that make ideas tangible.</p>
-    <ul class="hero-chips" aria-label="What we build">
-      <li><a href="#services">Games</a></li><li><a href="#services">Unity prototypes</a></li><li><a href="#services">Interactive 3D</a></li><li><a href="#services">Learning apps</a></li><li><a href="#services">VR &amp; simulation</a></li>
-    </ul>
-    <div class="hero-actions">
-      <a class="button" href="#contact">Start a Project</a>
-      <a class="button button-ghost" href="#work">Explore Our Work</a>
+<section class="hero chapter" id="top" data-title="Intro">
+  <div class="shell hero-stage">
+    <div class="hero-title" data-depth=".25" style="--d:.25">
+      <p class="hero-kicker">Games · Simulators · VR &amp; AR · Makassar, Indonesia</p>
+      <h1><span>We build</span> <span class="h1-big">worlds</span> <span>you can play.</span></h1>
+      <p class="hero-sub">Build Beyond Imagination.</p>
+      <ul class="hero-chips" aria-label="What we build">
+        <li><a href="#services">Games</a></li><li><a href="#services">Unity prototypes</a></li><li><a href="#services">Interactive 3D</a></li><li><a href="#services">Learning apps</a></li><li><a href="#services">VR &amp; simulation</a></li>
+      </ul>
     </div>
-    <p class="hero-micro">For schools and universities, businesses, cultural institutions and game teams, in Indonesia and abroad.</p>
-    <p class="hero-proof">Recent work: <button type="button" data-project-title="AVELS Heavy Vehicle Simulator">heavy vehicle training simulator</button>, <button type="button" data-project-title="Supermarket VR">VR retail training</button>, <button type="button" data-project-title="The Legend of Toakala">The Legend of Toakala</button></p>
+    <div class="hero-copy">
+      <p class="lead">We turn ideas into interactive experiences. From playable game prototypes and immersive 3D environments to educational applications and VR simulations, Ave Ludum Studio creates digital experiences that make ideas tangible.</p>
+      <div class="hero-actions">
+        <a class="button" href="#contact">Start a Project</a>
+        <a class="button button-ghost" href="#work">See the Work</a>
+      </div>
+      <p class="hero-micro">For schools and universities, businesses, cultural institutions and game teams, in Indonesia and abroad.</p>
+      <p class="hero-proof">Recent work: <button type="button" data-project-title="AVELS Heavy Vehicle Simulator">heavy vehicle training simulator</button>, <button type="button" data-project-title="Supermarket VR">VR retail training</button>, <button type="button" data-project-title="The Legend of Toakala">The Legend of Toakala</button></p>
+    </div>
+    <figure class="hero-art" data-depth=".55" style="--d:.55">
+      <video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/avels/avels-loading.webp" width="960" height="540" aria-label="A wheel loader loading a dump truck in the AVELS heavy vehicle simulator">
+        <source src="assets/avels/avels-loading.mp4" type="video/mp4">
+      </video>
+      <figcaption>AVELS heavy vehicle simulator: multiplayer equipment training, built in Unity. <button type="button" data-project-title="AVELS Heavy Vehicle Simulator">See the project</button></figcaption>
+      <img class="hero-mascot" data-depth="1.3" style="--d:1.3" src="assets/avels/spotter/spotter-jump.webp" alt="" width="412" height="600">
+      <p class="bubble" data-depth=".9" style="--d:.9">Got a game, sim or training tool in mind? Let's build it together!</p>
+    </figure>
   </div>
-  <figure class="hero-art">
-    <video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/avels/avels-loading.webp" width="960" height="540" aria-label="A wheel loader loading a dump truck in the AVELS heavy vehicle simulator">
-      <source src="assets/avels/avels-loading.mp4" type="video/mp4">
-    </video>
-    <figcaption>AVELS heavy vehicle simulator: multiplayer equipment training, built in Unity. <button type="button" data-project-title="AVELS Heavy Vehicle Simulator">See the project</button></figcaption>
-  </figure>
   <button type="button" class="hero-next" data-go="next">
-    <span>Use the arrows or scroll</span>
+    <span>Next stage</span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </button>
 </section>
@@ -99,7 +105,7 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
   <div class="offer-grid" id="whatWeDo"></div>
 </section>
 
-<section id="work" class="section shell chapter" data-title="Selected work">
+<section id="work" class="section shell chapter band-yellow" data-title="Selected work">
   <div class="section-head">
     <div>
       <p class="eyebrow">Selected work</p>
@@ -211,7 +217,7 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
   <div class="concept-grid" id="conceptGrid"></div>
 </section>
 
-<section id="behind-the-scenes" class="section shell reel-section chapter" data-title="Behind the scenes">
+<section id="behind-the-scenes" class="section shell reel-section chapter band-ink" data-title="Behind the scenes">
   <div class="level-intro">
     <div>
       <p class="eyebrow">Studio life</p>
@@ -269,8 +275,9 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
   <div id="productsList"></div>
 </section>
 
-<section id="contact" class="section shell contact chapter" data-title="Start a project">
+<section id="contact" class="section shell contact chapter band-yellow" data-title="Start a project">
   <div class="contact-side">
+    <img class="contact-mascot" src="assets/avels/spotter/spotter-thumbs-up.webp" alt="" width="400" height="520" loading="lazy" decoding="async">
     <p class="eyebrow">Start a project</p>
     <h2>Tell us about your idea</h2>
     <p>You don't need a technical specification yet. Tell us what you want people to do and who it's for. A rough idea is enough to start.</p>
@@ -385,8 +392,8 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Ave Ludum Studio","url":"https://aveludumstudio.com/","logo":"https://aveludumstudio.com/assets/logo-ave-ludum.png","slogan":"Build Beyond Imagination.","description":"Independent game development and interactive technology studio in Makassar, Indonesia: custom games, Unity prototypes, interactive 3D, educational applications and VR simulations.","email":"ave.ludum@gmail.com","knowsAbout":["Game development","Unity","Interactive 3D","Virtual reality","Training simulation","Educational games"],"address":{"@type":"PostalAddress","streetAddress":"Jln. Mapala IV, Blok E30 No. 13, Tidung, Kec. Rappocini","addressLocality":"Makassar","addressRegion":"South Sulawesi","postalCode":"90222","addressCountry":"ID"},"location":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":-5.1678416,"longitude":119.4414785},"hasMap":"https://maps.app.goo.gl/prLRSztEHbN9Wsh98"},"sameAs":["https://www.instagram.com/ave.ludum/","https://www.linkedin.com/company/ave-ludum-studio","https://www.facebook.com/profile.php?id=61594251814646","https://github.com/aveludumstudio"]}
 </script>
-<script src="content.js?v=20261202-1"></script>
-<script src="site.js?v=20261202-1"></script>
-<script src="script.js?v=20261202-1"></script>
+<script src="content.js?v=20261208-1"></script>
+<script src="site.js?v=20261208-1"></script>
+<script src="script.js?v=20261208-1"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ let activeFilter="All";
 $("#filters").innerHTML=categories.map(f=>`<button type="button" data-filter="${f}" aria-pressed="${f==="All"}">${f}</button>`).join("");
 const renderWork=()=>{
   $("#workGrid").innerHTML=c.work.map((p,i)=>({p,i})).filter(({p})=>activeFilter==="All"||p.category===activeFilter).map(({p,i})=>`
-    <article class="work-card">
+    <article class="work-card"${p.gallery?.find(g=>g.video)?` data-preview="${p.gallery.find(g=>g.video).video}"`:""}>
       <a class="work-open" href="project.html?p=${p.slug}">
         <span class="work-image"><img src="${p.image}" alt="" loading="lazy" decoding="async">${p.kind||p.status?`<span class="work-badges">${badges(p)}</span>`:""}${p.gallery?.some(g=>g.video)?`<span class="work-video">▶ Video</span>`:""}</span>
         <span class="work-text">
@@ -30,6 +30,23 @@ $("#filters").addEventListener("click",e=>{
   syncWorkCarousel();
 });
 renderWork();
+
+// Work cards play their first clip while hovered or focused, like a game's attract mode.
+// Clips load only on first hover; touch screens and reduced motion keep the still image.
+if(matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches){
+  const start=card=>{
+    if(!card?.dataset.preview)return;
+    let v=card.querySelector("video");
+    if(!v){v=document.createElement("video");Object.assign(v,{muted:true,loop:true,playsInline:true,preload:"auto",src:card.dataset.preview});v.setAttribute("aria-hidden","true");card.querySelector(".work-image").append(v)}
+    card.classList.add("is-previewing");v.play().catch(()=>{});
+  };
+  const stop=card=>{if(!card)return;card.classList.remove("is-previewing");card.querySelector("video")?.pause()};
+  const grid=$("#workGrid");
+  grid.addEventListener("pointerover",e=>{const c=e.target.closest(".work-card");if(c&&!c.contains(e.relatedTarget))start(c)});
+  grid.addEventListener("pointerout",e=>{const c=e.target.closest(".work-card");if(c&&!c.contains(e.relatedTarget))stop(c)});
+  grid.addEventListener("focusin",e=>start(e.target.closest(".work-card")));
+  grid.addEventListener("focusout",e=>stop(e.target.closest(".work-card")));
+}
 
 // Sideways carousels (work, behind the scenes): arrows step one card at a time,
 // the bar shows which slice is in view; swipe, trackpad and mouse drag all work.
@@ -202,6 +219,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-project-ti
 // Hero demo clip plays unless the visitor prefers reduced motion (then the poster frame stays)
 playToggle($("#heroVideo"),$(".hero-art"));
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("#heroVideo").play().catch(()=>{});
+
+// Hero layers drift a little with the pointer (or a tilted phone), like a parallax splash page.
+// Off for reduced motion; each layer's --d sets how far it moves.
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const hero=$(".hero");
+  let frame=0;
+  const tilt=(x,y)=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{hero.style.setProperty("--px",x.toFixed(3));hero.style.setProperty("--py",y.toFixed(3))})};
+  const clamp=v=>Math.max(-1,Math.min(1,v));
+  hero.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")tilt((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2)});
+  hero.addEventListener("pointerleave",()=>tilt(0,0));
+  addEventListener("deviceorientation",e=>{if(e.gamma!=null&&scrollY<innerHeight)tilt(clamp(e.gamma/25),clamp((e.beta-45)/25))},{passive:true});
+}
 
 // Process
 $("#processSteps").innerHTML=c.process.map(([name,text],i)=>`<li><span class="step-number">${String(i+1).padStart(2,"0")}</span><h3>${name}</h3><p>${text}</p></li>`).join("");
