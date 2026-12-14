@@ -71,6 +71,15 @@ $("#case").innerHTML=`
     ${media.length>1?`<div class="cs-thumbs" id="caseThumbs">${media.map((m,i)=>`<button type="button" data-shot="${i}"${m.video?' class="is-video"':""} aria-label="Show ${m.video?"clip":"image"} ${i+1} of ${media.length}"><img src="${m.image}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`:""}
   </section>
 
+  ${p.trailer?`<section class="shell case-trailer" id="trailer" aria-labelledby="trailerTitle">
+    <div class="case-trailer-text">
+      <p class="eyebrow">Trailer</p>
+      <h2 id="trailerTitle">Watch the ${p.trailer.title.replace(/ trailer$/i,"")} trailer</h2>
+      <p>${p.trailer.note}</p>
+    </div>
+    <video controls playsinline preload="none" poster="${p.trailer.image}" aria-label="${p.trailer.title}"><source src="${p.trailer.video}" type="video/mp4"></video>
+  </section>`:""}
+
   <div class="shell case-body">
     <div class="case-story">
       ${sections.map(([title,body],i)=>`<section class="case-section"><p class="case-num">${String(i+1).padStart(2,"0")}</p><div><h2>${title}</h2>${body}</div></section>`).join("")}

@@ -10,15 +10,16 @@ window.siteContent={
 //   contribution: what Ave Ludum did on it
 // download: {url,label,note} adds a download button for the builds; history: earlier versions, as a timeline
 //   feedback: {quote, source}, only real client feedback for this project
+// trailer: {video,image,title,note} adds a trailer player with sound and controls.
 // gallery items are pictures, or short clips when they have "video" ("image" is the clip's poster).
 work:[
 {slug:"avels-heavy-vehicle-simulator",title:"AVELS Heavy Vehicle Simulator",type:"Multiplayer training simulator",category:"Simulation",kind:"Internal prototype",status:"Ready for testing",image:"assets/avels/avels-snowy-yard.webp",
- description:"A multiplayer PC simulator for heavy equipment. Trainees drive dump trucks, wheel loaders and backhoes around a work yard, guided by spotters on foot using hand signals and voice chat.",
+ description:"A multiplayer PC simulator for heavy equipment, with more than ten machines from excavators and a mobile crane to dump trucks, forklifts and road rollers. Trainees dig, haul and build on a shared site, guided by spotters on foot using hand signals and voice chat.",
  role:"Simulation design, vehicle systems, multiplayer",stack:["Unity 6","C#","Netcode for GameObjects","Vivox voice chat","PC"],
  caseStudy:{
   challenge:"Several people have to work the same yard at once: drivers in different machines, and spotters on foot guiding them. The simulator needs all of them in one shared session, talking and signalling to each other.",
-  approach:"A networked Unity session built on Netcode for GameObjects that players join with a code. Each machine has its own controls and a cab view, spotters walk the yard on foot, and everyone can talk with push-to-talk voice or send hand signals from a gesture wheel. The yard is shown in snow and in rain.",
-  features:["Drive a dump truck, a wheel loader and a backhoe","First-person cab view","Load rocks with the loader and tip them from the dump truck","Join a shared session with a join code, up to 4 players so far","Push-to-talk voice chat between players","Spotters send hand signals from a gesture wheel","Snow and rain, with mud building up on the vehicles"],
+  approach:"A networked Unity session built on Netcode for GameObjects that players join with a code. Each machine has its own controls and a cab view, spotters walk the yard on foot, and everyone can talk over proximity voice and radio or send hand signals from a gesture wheel. The terrain can be dug anywhere, with the changes synced for every player, and mud, rain and snow build up on the machines.",
+  features:["More than 10 machines: excavators, a mobile crane, dump trucks, wheel loaders, backhoes, forklifts, road rollers and trucks with trailers","Excavators with full hydraulic control that swap between a bucket and a hammer","Dig anywhere: real-time terrain deformation, synced for every player","A mobile crane with a 360° slewing boom and its own cabin operator","Load, haul and tip material with wheel loaders and dump trucks","Forklifts that lift, shift and tilt","Hitch flatbeds, containers and fuel tankers to the trucks","Road rollers that flatten placed dirt to rebuild the road","First-person cab view","Co-op multiplayer with a join code, up to 4 players so far","Proximity voice chat and radio between players","Spotters send hand signals from a gesture wheel","Controller support","Mud, rain and snow build up on every machine"],
   statusNote:"In progress and ready for testing. The PC build runs multiplayer sessions with up to 4 concurrent players so far.",
   contribution:"Built in-house by Ave Ludum as a prototype. It can be adapted into the simulator a client needs: different vehicles, equipment, sites or training procedures.",
   // mascot shown in its own section on the case study: a turnaround and an expression sheet
@@ -27,12 +28,18 @@ work:[
    turnaround:[["assets/avels/spotter/spotter-front.webp","Front"],["assets/avels/spotter/spotter-three-quarter.webp","Three-quarter"],["assets/avels/spotter/spotter-side.webp","Side"],["assets/avels/spotter/spotter-back.webp","Back"]],
    expressions:[["assets/avels/spotter/spotter-cheer.webp","Cheering"],["assets/avels/spotter/spotter-thumbs-up.webp","Thumbs up"],["assets/avels/spotter/spotter-surprised.webp","Surprised"],["assets/avels/spotter/spotter-thinking.webp","Thinking"],["assets/avels/spotter/spotter-panic.webp","Panicking"],["assets/avels/spotter/spotter-jump.webp","Jumping"],["assets/avels/spotter/spotter-wink.webp","Wink"]]}
  },
+ // trailer: a longer cut with sound, shown in its own player with controls on the case study
+ trailer:{video:"assets/avels/avels-trailer.mp4",image:"assets/avels/avels-trailer.webp",title:"AVELS trailer",note:"One minute across the machines, digging, weather and online co-op. Has sound."},
  gallery:[
   {video:"assets/avels/avels-loading.mp4",image:"assets/avels/avels-loading.webp",alt:"A wheel loader raises its bucket over a dump truck",caption:"Loading the dump truck with a wheel loader."},
   {video:"assets/avels/avels-tipping.mp4",image:"assets/avels/avels-tipping.webp",alt:"A dump truck tips its bed and drops a load of rocks",caption:"Tipping the load at the drop-off point."},
   {video:"assets/avels/avels-spotter.mp4",image:"assets/avels/avels-spotter.webp",alt:"A worker in a hi-vis vest waves a dump truck forward",caption:"A spotter on foot guides the driver in with hand signals."},
   {video:"assets/avels/avels-gestures.mp4",image:"assets/avels/avels-gestures.webp",alt:"A worker picks a hand signal from a radial menu",caption:"Spotters pick hand signals from a quick gesture wheel."},
   {video:"assets/avels/avels-cab-view.mp4",image:"assets/avels/avels-cab-view.webp",alt:"Cab view of a loader lifting rocks toward a row of skips",caption:"Operating the loader from the cab."},
+  {image:"assets/avels/avels-excavator.webp",alt:"A yellow excavator with its bucket raised on a sandy site",caption:"Excavator, with full hydraulic control."},
+  {image:"assets/avels/avels-crane.webp",alt:"A truck-mounted mobile crane with its boom raised next to a wheel loader",caption:"The mobile crane: a 360° slewing boom with its own cabin operator."},
+  {image:"assets/avels/avels-flatbed.webp",alt:"A white semi truck pulling a long flatbed trailer",caption:"Trucks hitch flatbeds, containers and fuel tankers."},
+  {image:"assets/avels/avels-roller.webp",alt:"A red road roller beside a pile of dark dirt",caption:"A road roller flattens placed dirt to rebuild the road."},
   {image:"assets/avels/avels-snowy-yard.webp",alt:"Trucks, a trailer and wheel loaders parked in a snowy yard between brick warehouses",caption:"The yard under snow."},
   {image:"assets/avels/avels-loaders.webp",alt:"A backhoe and a wheel loader covered in snow beside a dump truck",caption:"Backhoe, wheel loader and dump truck."},
   {image:"assets/avels/avels-rain-truck.webp",alt:"A mud-covered dump truck in the rain outside a brick warehouse",caption:"Rain, and a mud-caked dump truck."}
