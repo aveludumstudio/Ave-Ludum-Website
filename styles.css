@@ -1185,3 +1185,126 @@ html{scroll-snap-type:none}
 .price-alt{display:block;margin-top:.35rem;color:var(--muted);font:400 .85rem/1.3 var(--body);font-style:normal;letter-spacing:0}
 .price-alt small{font-size:inherit}
 .product-price .price-alt{display:inline;margin:0 0 0 .5rem}
+
+/* ---------- Delivery guarantee ---------- */
+.guarantee-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.guarantee{padding:1.5rem 1.4rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.guarantee-icon{display:grid;place-items:center;width:2.6rem;height:2.6rem;margin-bottom:1rem;border-radius:50%;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--accent-text)}
+.guarantee-icon svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.guarantee h3{font-size:1.1rem;margin-bottom:.5rem}
+.guarantee p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.55}
+.guarantee-lead{max-width:34ch;margin:0;color:var(--muted)}
+.guarantee-block{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+.guarantee-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:1.25rem;font-size:1.2rem}
+.guarantee-heading .link{font:500 .92rem/1 var(--body);letter-spacing:0}
+.package-guarantee{display:flex;align-items:center;gap:.5rem;margin:0 0 1.25rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem}
+.package-guarantee::before{content:"";flex:none;width:.95rem;height:.95rem;background:var(--accent-text);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z'/%3E%3Cpath d='M8.8 12.2l2.2 2.2 4.2-4.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z'/%3E%3Cpath d='M8.8 12.2l2.2 2.2 4.2-4.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.package-guarantee a{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.25rem}
+@media (max-width:1100px){.guarantee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.guarantee-grid{grid-template-columns:1fr}}
+/* the guarantee line and button sit together at the foot of each package */
+.package .package-guarantee{margin-top:auto}
+.package .package-guarantee+.button{margin-top:0}
+
+/* =====================================================================
+   Motion (2026-12): page transitions, entrances, scroll reveals and hovers.
+   Timings follow one vocabulary: entrances .8-1.1s on a soft "quint" ease,
+   hovers .2-.5s, card rows 90ms apart. Everything rests visible: the hidden
+   states only apply while an animation runs, and reduced motion turns all of
+   it off (see the end of this block).
+   ===================================================================== */
+:root{--ease-quint:cubic-bezier(.22,1,.36,1);--ease-expo:cubic-bezier(.16,1,.3,1);--ease-roll:cubic-bezier(.65,0,.35,1)}
+::selection{background:color-mix(in srgb,var(--gold) 35%,transparent)}
+
+/* Page transitions between home, services and case studies (browsers with
+   cross-document view transitions; others simply load the next page). The
+   header stays in place while the page underneath fades across. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .site-header{view-transition-name:site-header}
+  ::view-transition-old(root){animation:vt-out .25s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:vt-in .55s var(--ease-quint) .05s both}
+  /* switching light/dark is a plain crossfade */
+  html.theme-switching::view-transition-old(root){animation:vt-fade .4s ease both reverse}
+  html.theme-switching::view-transition-new(root){animation:vt-fade .4s ease both}
+}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes vt-fade{from{opacity:0}}
+
+/* Entrances */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes word-up{from{transform:translateY(110%)}}
+@keyframes media-in{from{opacity:0;transform:translateY(40px) scale(.97);filter:blur(10px)}}
+@keyframes menu-in{from{opacity:0;transform:translateY(-8px)}}
+
+/* Home hero: the headline rises word by word out of its line, the copy follows,
+   and the simulator footage settles in from a soft blur */
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .12em .16em;margin:-.06em -.12em -.16em}
+.hero h1 .w>span{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 .w>span{animation:word-up 1.1s var(--ease-expo) both;animation-delay:calc(.15s + var(--i) * 70ms)}
+  .hero-kicker{animation:rise .8s var(--ease-quint) .05s both}
+  .hero-sub{animation:rise .8s var(--ease-quint) .55s both}
+  .hero-chips li{animation:rise .7s var(--ease-quint) both}
+  .hero-chips li:nth-child(1){animation-delay:.62s}.hero-chips li:nth-child(2){animation-delay:.67s}
+  .hero-chips li:nth-child(3){animation-delay:.72s}.hero-chips li:nth-child(4){animation-delay:.77s}
+  .hero-chips li:nth-child(n+5){animation-delay:.82s}
+  .hero-copy>*{animation:rise .9s var(--ease-quint) both}
+  .hero-copy>:nth-child(1){animation-delay:.45s}.hero-copy>:nth-child(2){animation-delay:.55s}
+  .hero-copy>:nth-child(3){animation-delay:.65s}.hero-copy>:nth-child(n+4){animation-delay:.72s}
+  .hero-art{animation:media-in 1.3s var(--ease-quint) .2s both}
+
+  /* Services, case study and 404 headers */
+  .page-hero:not(.not-found)>*,.not-found>div>*,.case-head>*{animation:rise .9s var(--ease-quint) both}
+  :is(.page-hero:not(.not-found),.not-found>div,.case-head)>:nth-child(1){animation-delay:.05s}
+  :is(.page-hero:not(.not-found),.not-found>div,.case-head)>:nth-child(2){animation-delay:.13s}
+  :is(.page-hero:not(.not-found),.not-found>div,.case-head)>:nth-child(3){animation-delay:.21s}
+  :is(.page-hero:not(.not-found),.not-found>div,.case-head)>:nth-child(n+4){animation-delay:.29s}
+  .case-media{animation:media-in 1.2s var(--ease-quint) .25s both}
+
+  /* Phone menu drops open, links following one after another */
+  .menu-open nav[aria-label="Main"]{animation:menu-in .3s var(--ease-quint) both}
+  .menu-open nav[aria-label="Main"] a{animation:rise .45s var(--ease-quint) both}
+  .menu-open nav[aria-label="Main"] a:nth-child(2){animation-delay:.04s}.menu-open nav[aria-label="Main"] a:nth-child(3){animation-delay:.08s}
+  .menu-open nav[aria-label="Main"] a:nth-child(4){animation-delay:.12s}.menu-open nav[aria-label="Main"] a:nth-child(5){animation-delay:.16s}
+  .menu-open nav[aria-label="Main"] a:nth-child(n+6){animation-delay:.2s}
+}
+
+/* Scroll reveals (classes set by revealOnScroll in site.js) */
+.rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s var(--ease-quint) var(--rv-d,0ms),transform .9s var(--ease-quint) var(--rv-d,0ms)}
+.rv.is-in{opacity:1;transform:none}
+
+/* The About statement lights up word by word as it scrolls past (scrollFill in site.js) */
+.studio-copy p:first-child{font:500 clamp(1.3rem,2vw,1.7rem)/1.4 var(--display);letter-spacing:-.02em;color:var(--ink);margin-bottom:1.5rem}
+.studio-copy .fw{transition:opacity .15s linear}
+
+/* Header: soft shadow once content scrolls beneath it */
+.site-header{transition:box-shadow .3s ease,background-color .3s ease}
+.site-header.is-scrolled{box-shadow:0 10px 30px -18px rgba(11,18,32,.35)}
+nav[aria-label="Main"] a::after{transition:transform .35s var(--ease-quint)}
+
+/* Buttons: the label rolls up to a fresh copy on hover; a press gives a little */
+.button.is-roll .roll{display:block;height:1.2em;overflow:hidden}
+.button.is-roll .roll>span{display:block;transition:transform .5s var(--ease-roll)}
+.button.is-roll .roll>span>span{display:block;height:1.2em;line-height:1.2;white-space:nowrap}
+.button.is-roll:hover .roll>span,.button.is-roll:focus-visible .roll>span{transform:translateY(-50%)}
+.button{transition:background-color .25s,color .25s,border-color .25s,transform .2s var(--ease-quint)}
+.button:active{transform:scale(.97)}
+
+/* Cards lift a little under the pointer; project images ease in closer */
+.package,.guarantee,.divisions li,.product-card,.segment{transition:transform .45s var(--ease-quint),box-shadow .45s var(--ease-quint),border-color .3s}
+@media (hover:hover){
+  .package:hover,.guarantee:hover,.divisions li:hover,.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+  .offer-card,.work-card{transition:transform .45s var(--ease-quint),box-shadow .45s var(--ease-quint)}
+  .work-image img{transition:transform .8s var(--ease-quint)}
+  .work-card:hover .work-image img,.work-card:focus-within .work-image img{transform:scale(1.04)}
+  .case-nav a{transition:border-color .25s,transform .45s var(--ease-quint),box-shadow .45s var(--ease-quint)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .button.is-roll .roll>span,.button,.package,.guarantee,.divisions li,.product-card,.segment,.work-image img{transition:none}
+  .button.is-roll:hover .roll>span{transform:none}
+  .studio-copy .fw{opacity:1!important}
+}

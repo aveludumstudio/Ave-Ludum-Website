@@ -161,6 +161,7 @@ artDialog.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")showArt(artIndex
 
 // Studio
 $("#studioCopy").innerHTML=c.studioCopy.map(p=>`<p>${p}</p>`).join("");
+scrollFill($("#studioCopy p")); // the opening statement lights up as it scrolls into view
 $("#photos").innerHTML=c.fieldPhotos.map(f=>`<figure><img src="${f.image}" alt="${f.caption}" width="${f.width}" height="${f.height}"${f.focus?` style="object-position:${f.focus}"`:""} loading="lazy" decoding="async"><figcaption>${f.caption}</figcaption></figure>`).join("");
 $("#quotes").innerHTML=c.testimonials.map(t=>`<blockquote><p>“${t.quote}”</p><footer>${t.source}</footer></blockquote>`).join("");
 
@@ -220,6 +221,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-project-ti
 playToggle($("#heroVideo"),$(".hero-art"));
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("#heroVideo").play().catch(()=>{});
 
+
+// Delivery guarantee
+$("#guarantees").innerHTML=guaranteeCards(c.guarantees);
 
 // Process
 $("#processSteps").innerHTML=c.process.map(([name,text],i)=>`<li><span class="step-number">${String(i+1).padStart(2,"0")}</span><h3>${name}</h3><p>${text}</p></li>`).join("");
@@ -374,17 +378,8 @@ $("#chapterPrev").addEventListener("click",()=>goTo(current-1));
 $("#chapterNext").addEventListener("click",()=>goTo(current+1));
 
 
-// Fade content in as each chapter arrives (skipped for reduced motion)
-if(!reduceMotion){
-  chapters.forEach(ch=>{
-    const parts=ch.querySelectorAll(":scope > *:not(.hero-next), :scope > .shell > *");
-    parts.forEach((el,i)=>{el.classList.add("reveal");el.style.setProperty("--i",i)});
-  });
-  const revealObserver=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-in");revealObserver.unobserve(e.target)}});
-  },{threshold:.12});
-  chapters.forEach(ch=>revealObserver.observe(ch));
-}
+
+// Sections fade in as they arrive: see revealOnScroll in site.js
 
 // Reading progress along the header
 const progress=$("#scrollProgress");

@@ -30,9 +30,11 @@ const renderPackages=cur=>{
     <p class="package-for">For ${o.for.charAt(0).toLowerCase()+o.for.slice(1)}</p>
     ${c.showPrices?`<p class="package-price"><span>Starting from</span> ${lead}${unit}<em class="price-alt">${other}${unit}</em></p>`:""}
     <ul class="check-list">${o.includes.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p class="package-guarantee"><a href="#guarantee">Backed by our quality and performance guarantee</a></p>
     <a class="button button-ghost" href="${quoteLink(o.type)}">Request a Quote</a>
   </article>`}).join("");
   document.querySelectorAll("#currencyToggle button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.currency===cur)));
+  rollButtons($("#packages"));
 };
 renderPackages(preferredCurrency());
 if(c.showPrices){
@@ -42,6 +44,8 @@ if(c.showPrices){
     saveCurrency(b.dataset.currency);renderPackages(b.dataset.currency);
   });
 }
+
+$("#guarantees").innerHTML=guaranteeCards(c.guarantees);
 
 $("#processSteps").innerHTML=c.process.map(([name,text],i)=>`<li><span class="step-number">${String(i+1).padStart(2,"0")}</span><h3>${name}</h3><p>${text}</p></li>`).join("");
 
