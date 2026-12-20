@@ -25,7 +25,7 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/avels/avels-loading.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261220-3">
+<link rel="stylesheet" href="styles.css?v=20261220-6">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -305,7 +305,7 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
       <label>Estimated budget
         <select name="budget" required>
           <option value="">Choose a range</option>
-          <option>Below Rp1,000,000</option><option>Rp1,000,000–3,000,000</option><option>Rp3,000,000–5,000,000</option><option>Rp5,000,000–10,000,000</option><option>Rp10,000,000–25,000,000</option><option>Above Rp25,000,000</option><option>Not sure yet</option>
+          <option data-max="1000000">Below Rp1,000,000</option><option data-min="1000000" data-max="3000000">Rp1,000,000–3,000,000</option><option data-min="3000000" data-max="5000000">Rp3,000,000–5,000,000</option><option data-min="5000000" data-max="10000000">Rp5,000,000–10,000,000</option><option data-min="10000000" data-max="25000000">Rp10,000,000–25,000,000</option><option data-min="25000000">Above Rp25,000,000</option><option>Not sure yet</option>
         </select>
       </label>
     </div>
@@ -385,8 +385,8 @@ try{var t=localStorage.getItem("ave-ludum-theme");if(t)document.documentElement.
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Ave Ludum Studio","url":"https://aveludumstudio.com/","logo":"https://aveludumstudio.com/assets/logo-ave-ludum.png","slogan":"Build Beyond Imagination.","description":"Independent game development and interactive technology studio in Makassar, Indonesia: custom games, Unity prototypes, interactive 3D, educational applications and VR simulations.","email":"ave.ludum@gmail.com","knowsAbout":["Game development","Unity","Interactive 3D","Virtual reality","Training simulation","Educational games"],"address":{"@type":"PostalAddress","streetAddress":"Jln. Mapala IV, Blok E30 No. 13, Tidung, Kec. Rappocini","addressLocality":"Makassar","addressRegion":"South Sulawesi","postalCode":"90222","addressCountry":"ID"},"location":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":-5.1678416,"longitude":119.4414785},"hasMap":"https://maps.app.goo.gl/prLRSztEHbN9Wsh98"},"sameAs":["https://www.instagram.com/ave.ludum/","https://www.linkedin.com/company/ave-ludum-studio","https://www.facebook.com/profile.php?id=61594251814646","https://github.com/aveludumstudio"]}
 </script>
-<script src="content.js?v=20261220-3"></script>
-<script src="site.js?v=20261220-3"></script>
-<script src="script.js?v=20261220-3"></script>
+<script src="content.js?v=20261220-6"></script>
+<script src="site.js?v=20261220-6"></script>
+<script src="script.js?v=20261220-6"></script>
 </body>
 </html>

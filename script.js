@@ -243,7 +243,7 @@ if(c.products.length){
     <article class="product-card">
       ${p.image?`<img src="${p.image}" alt="" loading="lazy" decoding="async">`:""}
       <h3>${p.title}</h3><p>${p.text}</p>
-      ${p.price?`<p class="product-price">${formatRupiah(p.price)}</p>`:""}
+      ${p.price?`<p class="product-price">${priceText(p.price,p.priceUsd).join(` <span class="price-alt">`)}</span></p>`:""}
       <a class="button button-sm" href="${p.url}" target="_blank" rel="noopener">${p.cta||"Get it"}</a>
     </article>`).join("")}</div>`;
 }else{
@@ -260,6 +260,13 @@ if(c.inquiry.whatsapp){
   wa.hidden=false;
 }
 const form=$("#contactForm"),formStatus=$("#formStatus"),submitButton=$("#formSubmit");
+// Budget ranges are in rupiah (the inquiry backend expects these exact values);
+// each option also shows the range in US dollars, e.g. "Rp1,000,000–3,000,000 (~US$55–165)"
+form.elements.budget.querySelectorAll("option[data-min],option[data-max]").forEach(o=>{
+  o.value=o.value; // keep the rupiah text as the submitted value
+  const lo=o.dataset.min&&formatUsd(toUsd(+o.dataset.min)),hi=o.dataset.max&&toUsd(+o.dataset.max).toLocaleString("en-US");
+  o.textContent+=` (~${lo&&hi?`${lo}–${hi}`:lo||formatUsd(toUsd(+o.dataset.max))})`;
+});
 const typeSelect=form.elements.projectType;
 // any "Discuss a project" style link with data-type preselects the project type
 const preselect=t=>{if(t&&[...typeSelect.options].some(o=>o.value===t))typeSelect.value=t};

@@ -17,16 +17,31 @@ $("#serviceAreas").innerHTML=c.whatWeDo.map((s,i)=>`
   </section>`).join("");
 
 $("#offersNote").textContent=c.showPrices
-  ?"Prices shown are starting estimates rather than fixed packages. Final quotations reflect your requirements, complexity, deliverables and timeline."
+  ?"Prices shown are starting estimates rather than fixed packages. Rupiah prices apply to clients in Indonesia and US dollar prices to international clients. Final quotations reflect your requirements, complexity, deliverables and timeline."
   :"Every project is quoted individually, based on your requirements, complexity, deliverables and timeline.";
-$("#packages").innerHTML=c.offers.map(o=>`
+// packages show the preferred currency first and the other one underneath;
+// the IDR / USD switch changes which leads and is remembered
+const renderPackages=cur=>{
+  $("#packages").innerHTML=c.offers.map(o=>{
+    const [lead,other]=priceText(o.price,o.priceUsd,cur),unit=o.unit?` <small>${o.unit}</small>`:"";
+    return `
   <article class="package" id="${o.id}">
     <h3>${o.title}</h3>
     <p class="package-for">For ${o.for.charAt(0).toLowerCase()+o.for.slice(1)}</p>
-    ${c.showPrices?`<p class="package-price"><span>Starting from</span> ${formatRupiah(o.price)}${o.unit?` <small>${o.unit}</small>`:""}</p>`:""}
+    ${c.showPrices?`<p class="package-price"><span>Starting from</span> ${lead}${unit}<em class="price-alt">${other}${unit}</em></p>`:""}
     <ul class="check-list">${o.includes.map(x=>`<li>${x}</li>`).join("")}</ul>
     <a class="button button-ghost" href="${quoteLink(o.type)}">Request a Quote</a>
-  </article>`).join("");
+  </article>`}).join("");
+  document.querySelectorAll("#currencyToggle button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.currency===cur)));
+};
+renderPackages(preferredCurrency());
+if(c.showPrices){
+  $("#currencyToggle").hidden=false;
+  $("#currencyToggle").addEventListener("click",e=>{
+    const b=e.target.closest("[data-currency]");if(!b)return;
+    saveCurrency(b.dataset.currency);renderPackages(b.dataset.currency);
+  });
+}
 
 $("#processSteps").innerHTML=c.process.map(([name,text],i)=>`<li><span class="step-number">${String(i+1).padStart(2,"0")}</span><h3>${name}</h3><p>${text}</p></li>`).join("");
 
@@ -35,7 +50,9 @@ if(c.showPrices){
   const ld=document.createElement("script");ld.type="application/ld+json";
   ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Ave Ludum Studio services",
     itemListElement:c.offers.map((o,i)=>({"@type":"ListItem",position:i+1,item:{"@type":"Service",name:o.title,provider:{"@type":"Organization",name:"Ave Ludum Studio",url:"https://aveludumstudio.com/"},areaServed:"ID",
-      offers:{"@type":"Offer",priceCurrency:"IDR",priceSpecification:{"@type":"PriceSpecification",minPrice:o.price,priceCurrency:"IDR"}}}}))});
+      offers:[
+        {"@type":"Offer",priceCurrency:"IDR",priceSpecification:{"@type":"PriceSpecification",minPrice:o.price,priceCurrency:"IDR"}},
+        {"@type":"Offer",priceCurrency:"USD",priceSpecification:{"@type":"PriceSpecification",minPrice:toUsd(o.price,o.priceUsd),priceCurrency:"USD"}}]}}))});
   document.head.append(ld);
 }
 })();

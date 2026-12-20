@@ -298,16 +298,22 @@ process:[
 // Packaged starting points on services.html. price is a starting estimate in rupiah;
 // set showPrices to false to hide every price on the site.
 showPrices:true,
+// Rupiah prices are for clients in Indonesia. priceUsd is the separate price for
+// international clients, set at roughly three times the rupiah price converted.
+// An offer without priceUsd falls back to its rupiah price converted at usdRate
+// (rupiah per US$1, about 18,400 in December 2026), which also converts the budget
+// ranges on the inquiry form.
+usdRate:18400,
 offers:[
- {id:"prototype-sprint",title:"Playable Prototype Sprint",for:"Startups, entrepreneurs, game developers and organizations",price:1500000,type:"Game Prototype / MVP",
+ {id:"prototype-sprint",title:"Playable Prototype Sprint",for:"Startups, entrepreneurs, game developers and organizations",price:1500000,priceUsd:250,type:"Game Prototype / MVP",
   includes:["Core gameplay mechanics","Unity prototype development","Basic user interface","One playable scene","Basic build and demonstration"]},
- {id:"3d-product-demo",title:"Interactive 3D Product Demo",for:"Manufacturers, businesses, exhibitions and property developers",price:1500000,type:"Product Visualization",
+ {id:"3d-product-demo",title:"Interactive 3D Product Demo",for:"Manufacturers, businesses, exhibitions and property developers",price:1500000,priceUsd:250,type:"Product Visualization",
   includes:["3D product visualization","Interactive object inspection","Camera controls","Product information panels","Basic configurator features"]},
- {id:"educational-module",title:"Educational Interactive Module",for:"Schools, universities and training providers",price:1500000,type:"Educational Application",
+ {id:"educational-module",title:"Educational Interactive Module",for:"Schools, universities and training providers",price:1500000,priceUsd:250,type:"Educational Application",
   includes:["Interactive learning experiences","Educational games","Virtual laboratory concepts","Interactive assessments","Simulation-based learning"]},
- {id:"vr-training-poc",title:"VR Training Proof of Concept",for:"Corporate training providers, universities and industrial clients",price:3000000,type:"VR / Simulation",
+ {id:"vr-training-poc",title:"VR Training Proof of Concept",for:"Corporate training providers, universities and industrial clients",price:3000000,priceUsd:500,type:"VR / Simulation",
   includes:["VR interaction","Scenario-based learning","Basic training workflows","Demonstration builds","Hardware-specific development where supported"]},
- {id:"unity-support",title:"Unity Technical Support",for:"Independent developers, startups and small development teams",price:150000,unit:"/ hour",type:"Unity Technical Support",
+ {id:"unity-support",title:"Unity Technical Support",for:"Independent developers, startups and small development teams",price:150000,priceUsd:25,unit:"/ hour",type:"Unity Technical Support",
   includes:["Debugging","Performance optimization","C# scripting","Project architecture","Unity troubleshooting"]}
 ],
 // Ave Ludum Originals: the studio's own games

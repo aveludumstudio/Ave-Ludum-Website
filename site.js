@@ -37,6 +37,29 @@ $("#year").textContent=new Date().getFullYear();
 // "Rp1.500.000" style prices, as written in Indonesia
 const formatRupiah=n=>"Rp"+n.toLocaleString("id-ID");
 
+// US dollars: converted from rupiah at siteContent.usdRate and rounded to a tidy figure
+// (whole dollars under $20, e.g. hourly rates, then to the nearest $5, then the nearest $10 from $1,000).
+const formatUsd=n=>"US$"+n.toLocaleString("en-US");
+const roundUsd=v=>v<20?Math.max(1,Math.round(v)):v<1000?Math.round(v/5)*5:Math.round(v/10)*10;
+const toUsd=(idr,override)=>override??roundUsd(idr/window.siteContent.usdRate);
+
+// Which currency leads: the visitor's choice if they made one, otherwise rupiah for
+// visitors in Indonesia (by time zone or browser language) and dollars for everyone else.
+const currencyKey="ave-ludum-currency";
+const preferredCurrency=()=>{
+  try{const saved=localStorage.getItem(currencyKey);if(saved==="IDR"||saved==="USD")return saved}catch(e){}
+  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+  const langs=navigator.languages||[navigator.language||""];
+  return /^Asia\/(Jakarta|Makassar|Jayapura|Pontianak)$/.test(zone)||langs.some(l=>/^(id|in)\b/i.test(l))?"IDR":"USD";
+};
+const saveCurrency=cur=>{try{localStorage.setItem(currencyKey,cur)}catch(e){}};
+// [lead price, the other price] in the preferred currency first. Rupiah prices are for
+// clients in Indonesia, dollar prices (priceUsd) for international clients.
+const priceText=(idr,usdOverride,cur=preferredCurrency())=>{
+  const rp=formatRupiah(idr),usd=formatUsd(toUsd(idr,usdOverride));
+  return cur==="USD"?[usd,`Indonesia: ${rp}`]:[rp,`International: ${usd}`];
+};
+
 // A visible, keyboard-reachable pause/play button for clips that loop on their own
 // (WCAG 2.2.2). Returns the button so callers can hide it when no clip is showing.
 const playToggle=(video,host=video.parentElement)=>{
