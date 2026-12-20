@@ -24,12 +24,12 @@ work:[
   contribution:"Built in-house by Ave Ludum as a prototype. It can be adapted into the simulator a client needs: different vehicles, equipment, sites or training procedures.",
   // mascot shown in its own section on the case study: a turnaround and an expression sheet
   character:{name:"The Spotter",
-   text:"The face of AVELS: a spotter in a hard hat and hi-vis vest with a radio on the belt, the role players take on foot when they guide the machines in. We use the character on posters, flyers and in our promo material.",
+   text:"The AVELS brand character: a site spotter in a hard hat and high-visibility vest with a radio on the belt, representing the on-foot role players take when guiding machines. The character is used across AVELS posters, flyers and promotional material.",
    turnaround:[["assets/avels/spotter/spotter-front.webp","Front"],["assets/avels/spotter/spotter-three-quarter.webp","Three-quarter"],["assets/avels/spotter/spotter-side.webp","Side"],["assets/avels/spotter/spotter-back.webp","Back"]],
-   expressions:[["assets/avels/spotter/spotter-cheer.webp","Cheering"],["assets/avels/spotter/spotter-thumbs-up.webp","Thumbs up"],["assets/avels/spotter/spotter-surprised.webp","Surprised"],["assets/avels/spotter/spotter-thinking.webp","Thinking"],["assets/avels/spotter/spotter-panic.webp","Panicking"],["assets/avels/spotter/spotter-jump.webp","Jumping"],["assets/avels/spotter/spotter-wink.webp","Wink"]]}
+   expressions:[["assets/avels/spotter/spotter-cheer.webp","Cheering"],["assets/avels/spotter/spotter-thumbs-up.webp","Thumbs up"],["assets/avels/spotter/spotter-surprised.webp","Surprised"],["assets/avels/spotter/spotter-thinking.webp","Thinking"],["assets/avels/spotter/spotter-panic.webp","Alarmed"],["assets/avels/spotter/spotter-jump.webp","Jumping"],["assets/avels/spotter/spotter-wink.webp","Wink"]]}
  },
  // trailer: a longer cut with sound, shown in its own player with controls on the case study
- trailer:{video:"assets/avels/avels-trailer.mp4",image:"assets/avels/avels-trailer.webp",title:"AVELS trailer",note:"One minute across the machines, digging, weather and online co-op. Has sound."},
+ trailer:{video:"assets/avels/avels-trailer.mp4",image:"assets/avels/avels-trailer.webp",title:"AVELS trailer",note:"A one-minute overview of the machines, terrain deformation, weather and online co-op. Includes audio."},
  gallery:[
   {video:"assets/avels/avels-loading.mp4",image:"assets/avels/avels-loading.webp",alt:"A wheel loader raises its bucket over a dump truck",caption:"Loading the dump truck with a wheel loader."},
   {video:"assets/avels/avels-tipping.mp4",image:"assets/avels/avels-tipping.webp",alt:"A dump truck tips its bed and drops a load of rocks",caption:"Tipping the load at the drop-off point."},
@@ -46,7 +46,7 @@ work:[
  ],
  download:{url:"https://drive.google.com/drive/folders/1TjiPRXwP9OKJ9XArWmsLdgOOZfr-V0xW",label:"Download the PC Build",note:"Test builds on Google Drive, about 500 MB each."}},
 {slug:"the-legend-of-toakala",title:"The Legend of Toakala",type:"Mobile folklore adventure",category:"Games",kind:"Original IP",status:"In development",image:"assets/toakala/tk-explore.webp",
- description:"Our original mobile game: a 3D adventure that retells the Toa Kala folktale from Maros, South Sulawesi, as something you can walk through and play.",
+ description:"Our original mobile title: a 3D adventure that brings the Toa Kala folktale from Maros, South Sulawesi, to life as an explorable world.",
  role:"Game development, level design, narrative, 3D",stack:["Unity 6","C#","Mobile (Android)"],
  caseStudy:{
   challenge:"Turn a folktale from Maros into a game people can play on their phones, while staying true to the region's landscapes, stories and culture.",
@@ -146,17 +146,17 @@ work:[
  ],
  download:{url:"https://drive.google.com/drive/folders/1UfICRwj0HR9mk-7W5q8EUhHk2FcIY2Wm",label:"Download for Android",note:"APK on Google Drive, about 47 MB."}},
 {slug:"mager-ar",title:"MAGER AR",type:"Augmented reality",category:"AR",kind:"Community project",status:"Completed",image:"assets/project-mager-ar.webp",
- description:"Stickers and keychains for the Makassar Game Developer community that come to life when you point a phone at them.",
+ description:"An augmented reality app that displays 3D models on the Makassar Game Developer community's stickers and keychains when viewed through a phone.",
  role:"AR app, 3D models",stack:["Unity","AR"],
  caseStudy:{
-  challenge:"Bring the community's stickers and keychains to life on a phone.",
+  challenge:"Give the community's stickers and keychains an interactive layer that can be viewed on any phone.",
   approach:"An AR app that shows 3D models when a phone is pointed at the stickers and keychains.",
   features:["Point a phone at a sticker or keychain","A 3D model appears on it"],
   statusNote:"Completed. We can build a custom version for your own stickers, merchandise or characters.",
   contribution:"The AR app and its 3D models."
  }},
 {slug:"booth-renders",title:"Booth renders",type:"Event visualisation",category:"3D",kind:"Client project",status:"Delivered",image:"assets/project-booth-renders.webp",
- description:"Real-time 3D renders of exhibition booths and stands, so clients can see the layout and foot traffic before anything gets built.",
+ description:"Real-time 3D renders of exhibition booths and stands, allowing clients to review layout and visitor flow before construction begins.",
  role:"3D modelling, real-time rendering",stack:["Real-time 3D"],
  caseStudy:{
   challenge:"Show clients what a booth will look like, and how people will move around it, before anything is built.",
@@ -210,7 +210,7 @@ conceptArt:[
 // socials (optional): [label, url] pairs shown as small links on the card.
 team:{
  management:{
-  intro:"The studio management are leaders and members of a local game development community in Makassar, working to keep the city's game industry growing.",
+  intro:"Our management team also leads and contributes to Makassar's game development community, supporting the growth of the local industry.",
   people:[
    {name:"Fri",photo:"assets/team/fri.jpg",fullName:"Ir. Farhan Ramadhani Irsyad Samad Suhaeb, S.Tr.Kom.",role:"Director / Founder",job:"Creative Direction & Production Studio Lead",
     portfolio:{url:"https://thelegokid4455.github.io/FRI-Portfolio-Website/#work",preview:"assets/team/portfolio/fri.jpg",kind:"Website"},
@@ -220,7 +220,7 @@ team:{
   ]
  },
  crew:{
-  intro:"The studio team are professional game developers.",
+  intro:"Programmers, artists and designers who take each project from concept to delivery.",
   people:[
    {name:"Dharma",photo:"assets/team/dharma.jpg",fullName:"Muhammad Ikhsan, S. Kom.",role:"Programmer",job:"Gameplay & VR Interaction Developer",
     portfolio:{url:"https://drive.google.com/file/d/16Fv5tDY68ly6WLiTsXpNhMNoMgci5RGN/view",preview:"assets/team/portfolio/dharma.jpg",kind:"PDF"}},
@@ -237,54 +237,52 @@ team:{
 // "Behind the scenes" reel: short portrait clips, or images (no "video"). tag is "Pitch", "Studio" or "Poster";
 // "image" is the poster frame shown before a clip plays.
 reel:[
- {tag:"Pitch",video:"assets/studio-life/pitch-title.mp4",image:"assets/studio-life/pitch-title.webp",caption:"Opening the Legend of Toakala pitch."},
- {tag:"Pitch",video:"assets/studio-life/pitch-slides.mp4",image:"assets/studio-life/pitch-slides.webp",caption:"Walking through the game, slide by slide."},
- {tag:"Pitch",video:"assets/studio-life/pitch-concept.mp4",image:"assets/studio-life/pitch-concept.webp",caption:"The game concept, in front of the room."},
- {tag:"Pitch",video:"assets/studio-life/pitch-cutscenes.mp4",image:"assets/studio-life/pitch-cutscenes.webp",caption:"Showing how the cutscenes will look."},
- {tag:"Pitch",video:"assets/studio-life/pitch-feedback.mp4",image:"assets/studio-life/pitch-feedback.webp",caption:"Questions and feedback from the table."},
- {tag:"Studio",video:"assets/studio-life/studio-team.mp4",image:"assets/studio-life/studio-team.webp",caption:"An ordinary afternoon at the studio."},
- {tag:"Studio",video:"assets/studio-life/studio-notebook.mp4",image:"assets/studio-life/studio-notebook.webp",caption:"Scene notes and level layouts, sketched by hand."},
- {tag:"Studio",video:"assets/studio-life/studio-terrain.mp4",image:"assets/studio-life/studio-terrain.webp",caption:"Painting terrain in Unity."},
- {tag:"Studio",video:"assets/studio-life/studio-edit.mp4",image:"assets/studio-life/studio-edit.webp",caption:"Cutting a Legend of Toakala video."},
- {tag:"Studio",video:"assets/studio-life/studio-blockout.mp4",image:"assets/studio-life/studio-blockout.webp",caption:"Blocking out a village in Blender."},
- {tag:"Poster",image:"assets/posters/poster-we-build-worlds.webp",caption:"Studio poster: we build worlds you can play.",alt:"Ave Ludum poster with the Toakala, Pilah-Pilah and Spotter mascots and the line We Build Worlds You Can Play"},
- {tag:"Poster",image:"assets/posters/poster-build-day.webp",caption:"Comic poster: deadline day at the studio.",alt:"Comic poster of the Spotter panicking that the build is due today while the Toakala mascot asks for one more level"}
+ {tag:"Pitch",video:"assets/studio-life/pitch-title.mp4",image:"assets/studio-life/pitch-title.webp",caption:"Opening the presentation of The Legend of Toakala."},
+ {tag:"Pitch",video:"assets/studio-life/pitch-slides.mp4",image:"assets/studio-life/pitch-slides.webp",caption:"Presenting the game design, section by section."},
+ {tag:"Pitch",video:"assets/studio-life/pitch-concept.mp4",image:"assets/studio-life/pitch-concept.webp",caption:"Outlining the game concept to the panel."},
+ {tag:"Pitch",video:"assets/studio-life/pitch-cutscenes.mp4",image:"assets/studio-life/pitch-cutscenes.webp",caption:"Previewing the planned cutscene style."},
+ {tag:"Pitch",video:"assets/studio-life/pitch-feedback.mp4",image:"assets/studio-life/pitch-feedback.webp",caption:"Questions and feedback from the panel."},
+ {tag:"Studio",video:"assets/studio-life/studio-team.mp4",image:"assets/studio-life/studio-team.webp",caption:"The team in production at the studio."},
+ {tag:"Studio",video:"assets/studio-life/studio-notebook.mp4",image:"assets/studio-life/studio-notebook.webp",caption:"Planning scenes and level layouts on paper."},
+ {tag:"Studio",video:"assets/studio-life/studio-terrain.mp4",image:"assets/studio-life/studio-terrain.webp",caption:"Terrain production in Unity."},
+ {tag:"Studio",video:"assets/studio-life/studio-edit.mp4",image:"assets/studio-life/studio-edit.webp",caption:"Editing promotional footage for The Legend of Toakala."},
+ {tag:"Studio",video:"assets/studio-life/studio-blockout.mp4",image:"assets/studio-life/studio-blockout.webp",caption:"Blocking out a village environment in Blender."}
 ],
 studioCopy:[
-"Ave Ludum Studio is an independent game development and interactive technology studio dedicated to transforming ideas into engaging digital experiences.",
-"We combine creativity, technology, and problem-solving to develop games, interactive applications, immersive environments, and simulation-based experiences.",
-"Whether developing a playable prototype, creating an educational experience, or exploring an original game concept, we believe technology becomes meaningful when people can interact with it."
+"Ave Ludum Studio is an independent game development and interactive technology studio based in Makassar, Indonesia, dedicated to transforming ideas into effective digital experiences.",
+"We bring together creative, technical and problem-solving expertise to develop games, interactive applications, immersive environments and simulation-based training.",
+"From playable prototypes and educational applications to our own original titles, our work is guided by a simple principle: technology creates value when people can interact with it."
 ],
 // The studio's three divisions, shown in "About"
 divisions:[
  {name:"Interactive Solutions",text:"Client-funded development: custom interactive applications, game prototypes, 3D demonstrations and simulations.",link:"services.html",linkText:"Services"},
- {name:"Digital Products",text:"Reusable development tools, Unity assets, game systems, templates and interactive learning products.",link:"#products",linkText:"Coming soon"},
+ {name:"Digital Products",text:"Reusable development tools, Unity assets, game systems, templates and interactive learning products.",link:"#products",linkText:"In development"},
  {name:"Originals",text:"Original games and experimental experiences of our own, starting with The Legend of Toakala.",link:"#originals",linkText:"Ave Ludum Originals"}
 ],
 // "What we do" on the home page. id matches the section on services.html;
 // type preselects the project type in the inquiry form. pitch, bestFor and example
 // (a project title from "work") are the home page card; text and details are services.html.
 whatWeDo:[
- {id:"game-development",title:"Game Development",pitch:"Get a playable game or game feature built in Unity, from a first prototype you can test with players to a finished build.",bestFor:"startups, game teams and brands with a game idea",example:"The Legend of Toakala",text:"Custom games, gameplay systems, mechanics and Unity prototypes, from first playable to finished build.",image:"assets/toakala/tk-explore.webp",alt:"Exploring the forest in The Legend of Toakala, our mobile game",type:"Game Development",
+ {id:"game-development",title:"Game Development",pitch:"End-to-end game development in Unity, from an early prototype for player testing to a production-ready build.",bestFor:"startups, game studios and brands developing a game concept",example:"The Legend of Toakala",text:"Custom games, gameplay systems, mechanics and Unity prototypes, from first playable to finished build.",image:"assets/toakala/tk-explore.webp",alt:"Exploring the forest in The Legend of Toakala, our mobile game",type:"Game Development",
   details:["Custom games and game features","Gameplay systems and mechanics","Unity prototypes and first playables","Interactive entertainment and co-development"],work:["The Legend of Toakala","Mini Dungeon"]},
- {id:"interactive-applications",title:"Interactive Applications",pitch:"Turn a lesson, campaign or process into something people use with their own hands, so it sticks better than slides or a video.",bestFor:"schools, universities, training providers and campaigns",example:"Pilah Bumi",text:"Interactive learning apps, digital experiences, product demonstrations and custom applications.",image:"assets/project-pilah-bumi.webp",alt:"Pilah Bumi, a waste sorting simulation",type:"Educational Application",
+ {id:"interactive-applications",title:"Interactive Applications",pitch:"Hands-on applications that turn lessons, campaigns and processes into experiences people engage with directly, rather than slides or video.",bestFor:"schools, universities, training providers and marketing campaigns",example:"Pilah Bumi",text:"Interactive learning apps, digital experiences, product demonstrations and custom applications.",image:"assets/project-pilah-bumi.webp",alt:"Pilah Bumi, a waste sorting simulation",type:"Educational Application",
   details:["Interactive learning applications","Educational games","Digital experiences for events and campaigns","Custom interactive applications"],work:["Pilah Bumi","MAGER AR"]},
- {id:"interactive-3d",title:"Interactive 3D & Visualization",pitch:"Let clients explore a product, booth or space in real-time 3D before anything is built or bought, and decide faster.",bestFor:"manufacturers, exhibitors and property developers",example:"Booth renders",text:"3D environments, interactive product visualization, virtual showrooms and 3D demonstrations.",image:"assets/project-booth-renders.webp",alt:"Real-time 3D render of an exhibition booth",type:"Interactive 3D Application",
+ {id:"interactive-3d",title:"Interactive 3D & Visualization",pitch:"Real-time 3D that lets stakeholders explore a product, booth or space before it is built or purchased, supporting faster decisions.",bestFor:"manufacturers, exhibitors and property developers",example:"Booth renders",text:"3D environments, interactive product visualization, virtual showrooms and 3D demonstrations.",image:"assets/project-booth-renders.webp",alt:"Real-time 3D render of an exhibition booth",type:"Interactive 3D Application",
   details:["3D environments","Interactive product visualization","Virtual showrooms and exhibition previews","3D demonstrations"],work:["Booth renders"]},
- {id:"vr-simulation",title:"VR & Simulation",pitch:"Let people practise risky or expensive tasks safely, in VR or on screen, as often as they need before doing it for real.",bestFor:"industrial, retail and corporate training teams",example:"AVELS Heavy Vehicle Simulator",text:"Virtual reality experiences, training scenarios, educational simulations and interactive demonstrations.",image:"assets/avels/avels-loading.webp",alt:"A wheel loader loading a dump truck in the AVELS simulator",type:"VR / Simulation",
+ {id:"vr-simulation",title:"VR & Simulation",pitch:"Safe, repeatable practice of high-risk or high-cost tasks, in VR or on screen, before they are performed on the job.",bestFor:"industrial, retail and corporate training teams",example:"AVELS Heavy Vehicle Simulator",text:"Virtual reality experiences, training scenarios, educational simulations and interactive demonstrations.",image:"assets/avels/avels-loading.webp",alt:"A wheel loader loading a dump truck in the AVELS simulator",type:"VR / Simulation",
   details:["Virtual reality experiences","Training scenarios and equipment familiarization","Educational simulations","Interactive demonstrations"],work:["AVELS Heavy Vehicle Simulator","Supermarket VR"]}
 ],
 // "Who we work with". work lists related projects on this site (titles must match "work").
 segments:[
- {title:"Education & Research",text:"Interactive learning media, educational games, virtual laboratories and training simulations that let students practise instead of just read.",work:["Pilah Bumi"]},
+ {title:"Education & Research",text:"Interactive learning media, educational games, virtual laboratories and training simulations that support active, practice-based learning.",work:["Pilah Bumi"]},
  {title:"Businesses & Industry",text:"Product demonstrations, interactive 3D visualization, equipment familiarization and simulations that show how something works before it's built or bought.",work:["AVELS Heavy Vehicle Simulator","Supermarket VR","Booth renders"]},
  {title:"Tourism & Cultural Institutions",text:"Interactive storytelling, digital heritage experiences and virtual environments that bring local places and stories to new audiences.",work:["The Legend of Toakala"]},
- {title:"Game Developers & Startups",text:"Prototyping, Unity development, technical assistance and co-development for teams that need extra hands or a playable proof of concept.",work:["MAGER AR"]}
+ {title:"Game Developers & Startups",text:"Prototyping, Unity development, technical assistance and co-development for teams that need additional capacity or a playable proof of concept.",work:["MAGER AR"]}
 ],
 fieldPhotos:[
 {image:"assets/toakala-discussion.webp",width:1600,height:900,focus:"center 78%",caption:"Discussing The Legend of Toakala with Achmad Yusran Arief of Dinas Kebudayaan dan Kepariwisataan Sulawesi Selatan and storywriter Rizka Aulia Sabila."},
-{image:"assets/team-photo.webp",width:1600,height:900,focus:"center 82%",caption:"The team on a field trip in Maros."},
-{image:"assets/client-review-field-01.webp",width:1600,height:1067,caption:"Talking through a project on site."},
+{image:"assets/team-photo.webp",width:1600,height:900,focus:"center 82%",caption:"The team on a field research trip in Maros."},
+{image:"assets/client-review-field-01.webp",width:1600,height:1067,caption:"Reviewing a project on site."},
 {image:"assets/client-review-field-02.webp",width:1600,height:1067,caption:"Review session during field work."}
 ],
 testimonials:[
@@ -338,7 +336,7 @@ plannedProducts:["Unity starter templates","Reusable gameplay systems","UI kits"
 inquiry:{endpoint:"https://script.google.com/macros/s/AKfycbxexXseOPBu4rNTzmuWDCVVDuumsGxFIv7Wb9hk_gL2K1JtPPVvb1N5x4KkVgRHhPk_sw/exec",provider:"apps-script",whatsapp:""},
 email:"ave.ludum@gmail.com",
 location:{
- intro:"We work out of a small house on a quiet street in Rappocini, Makassar. Look for the sign above the gate.",
+ intro:"Our studio is located in the Rappocini district of Makassar, South Sulawesi. The Ave Ludum Studio sign is displayed at the entrance.",
  photo:"assets/studio-front.webp",
  photoAlt:"The front of the studio: a small house behind a black gate, with an Ave Ludum Studio banner hanging from the carport",
  address:["Jln. Mapala IV, Blok E30 No. 13","Tidung, Kec. Rappocini","Makassar, South Sulawesi 90222"],

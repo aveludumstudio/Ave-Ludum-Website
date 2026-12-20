@@ -16,7 +16,7 @@ const renderWork=()=>{
           <span class="work-title">${p.title}</span>
           <span class="work-desc">${p.description}</span>
           <span class="work-stack">${p.stack.join(" · ")}</span>
-          <span class="work-more">Read the case study →</span>
+          <span class="work-more">View case study →</span>
         </span>
       </a>
     </article>`).join("");
@@ -31,7 +31,7 @@ $("#filters").addEventListener("click",e=>{
 });
 renderWork();
 
-// Work cards play their first clip while hovered or focused, like a game's attract mode.
+// Work cards play their first clip while hovered or focused, as a quick preview.
 // Clips load only on first hover; touch screens and reduced motion keep the still image.
 if(matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches){
   const start=card=>{
@@ -220,17 +220,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-project-ti
 playToggle($("#heroVideo"),$(".hero-art"));
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("#heroVideo").play().catch(()=>{});
 
-// Hero layers drift a little with the pointer (or a tilted phone), like a parallax splash page.
-// Off for reduced motion; each layer's --d sets how far it moves.
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  const hero=$(".hero");
-  let frame=0;
-  const tilt=(x,y)=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{hero.style.setProperty("--px",x.toFixed(3));hero.style.setProperty("--py",y.toFixed(3))})};
-  const clamp=v=>Math.max(-1,Math.min(1,v));
-  hero.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")tilt((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2)});
-  hero.addEventListener("pointerleave",()=>tilt(0,0));
-  addEventListener("deviceorientation",e=>{if(e.gamma!=null&&scrollY<innerHeight)tilt(clamp(e.gamma/25),clamp((e.beta-45)/25))},{passive:true});
-}
 
 // Process
 $("#processSteps").innerHTML=c.process.map(([name,text],i)=>`<li><span class="step-number">${String(i+1).padStart(2,"0")}</span><h3>${name}</h3><p>${text}</p></li>`).join("");
@@ -258,16 +247,16 @@ if(c.products.length){
       <a class="button button-sm" href="${p.url}" target="_blank" rel="noopener">${p.cta||"Get it"}</a>
     </article>`).join("")}</div>`;
 }else{
-  $("#productsIntro").textContent="We're building reusable Unity tools, gameplay systems, templates and learning products. Nothing is on sale yet. These are the first things we're working on:";
-  $("#productsList").innerHTML=`<ul class="planned-list">${c.plannedProducts.map(p=>`<li>${p}<span>Coming soon</span></li>`).join("")}</ul>
-    <p class="planned-note">Want to hear when the first one is ready? Follow us on <a href="${c.socials[0][1]}" target="_blank" rel="noopener">Instagram</a> or <a href="${c.socials[1][1]}" target="_blank" rel="noopener">LinkedIn</a>.</p>`;
+  $("#productsIntro").textContent="We are developing a range of reusable Unity tools, gameplay systems, templates and learning products. None are available yet; the first releases currently in development are listed below.";
+  $("#productsList").innerHTML=`<ul class="planned-list">${c.plannedProducts.map(p=>`<li>${p}<span>In development</span></li>`).join("")}</ul>
+    <p class="planned-note">For release announcements, follow Ave Ludum Studio on <a href="${c.socials[1][1]}" target="_blank" rel="noopener">LinkedIn</a> or <a href="${c.socials[0][1]}" target="_blank" rel="noopener">Instagram</a>.</p>`;
 }
 
 // Start a project
 $("#contactLinks").innerHTML=c.contact.filter(([label])=>label!=="Email").map(([label,value,href])=>`<li><span>${label}</span><a href="${href}"${href.startsWith("http")?' target="_blank" rel="noopener"':""}>${value}</a></li>`).join("");
 if(c.inquiry.whatsapp){
   const wa=$("#whatsappLink");
-  wa.href=`https://wa.me/${c.inquiry.whatsapp}?text=${encodeURIComponent("Hi Ave Ludum, I'd like to discuss a project.")}`;
+  wa.href=`https://wa.me/${c.inquiry.whatsapp}?text=${encodeURIComponent("Hello Ave Ludum Studio, I would like to discuss a project.")}`;
   wa.hidden=false;
 }
 const form=$("#contactForm"),formStatus=$("#formStatus"),submitButton=$("#formSubmit");
@@ -277,8 +266,8 @@ const preselect=t=>{if(t&&[...typeSelect.options].some(o=>o.value===t))typeSelec
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-type]");if(a)preselect(a.dataset.type)});
 preselect(new URLSearchParams(location.search).get("type"));
 $("#formNote").textContent=c.inquiry.endpoint
-  ?"Your details are only used to answer this inquiry. You'll get an email with your reference number."
-  :`Sending opens your email app with the inquiry filled in, addressed to ${c.email}. Nothing is sent until you press send there.`;
+  ?"Your details are used only to respond to this inquiry. You will receive a confirmation email with your reference number."
+  :`Submitting opens your email application with the inquiry prepared and addressed to ${c.email}. Nothing is sent until you confirm there.`;
 const fieldError=(field,message)=>{
   const label=field.closest("label");
   label.querySelector(".field-error")?.remove();
@@ -290,10 +279,10 @@ const validate=()=>{
   for(const field of form.elements){
     if(!field.name||field.type==="submit")continue;
     let message="";
-    if(field.type==="checkbox"&&field.required&&!field.checked)message="Please tick this so we can reply to you.";
-    else if(field.required&&!field.value.trim())message=field.tagName==="SELECT"?"Please choose an option.":"Please fill this in.";
-    else if(field.type==="email"&&field.value&&!field.validity.valid)message="Please check this email address.";
-    else if(field.name==="whatsapp"&&field.value&&!/^\+?[\d\s-]{8,}$/.test(field.value.trim()))message="Please enter a phone number, e.g. +62 812 3456 7890.";
+    if(field.type==="checkbox"&&field.required&&!field.checked)message="Please confirm that we may contact you.";
+    else if(field.required&&!field.value.trim())message=field.tagName==="SELECT"?"Please select an option.":"This field is required.";
+    else if(field.type==="email"&&field.value&&!field.validity.valid)message="Please enter a valid email address.";
+    else if(field.name==="whatsapp"&&field.value&&!/^\+?[\d\s-]{8,}$/.test(field.value.trim()))message="Please enter a valid phone number, e.g. +62 812 3456 7890.";
     fieldError(field,message);
     if(message&&!first)first=field;
   }
@@ -313,13 +302,13 @@ form.addEventListener("submit",async e=>{
   const details=fields.map(([label,key])=>[label,(d[key]||"").trim()]).filter(([,v])=>v).map(([label,v])=>`${label}: ${v}`).join("\n");
   if(!c.inquiry.endpoint){
     // No form service configured yet: hand the inquiry to the visitor's email app
-    const body=`Hi Ave Ludum,\n\n${d.description.trim()}\n\n${details}\n\nI agree to be contacted about this inquiry.`;
+    const body=`Dear Ave Ludum Studio,\n\n${d.description.trim()}\n\n${details}\n\nI agree to be contacted regarding this inquiry.`;
     location.href=`mailto:${c.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    showStatus("info",`Your email app should open with the inquiry ready to send. If nothing opens, email us at ${c.email}.`);
+    showStatus("info",`Your email application should open with the inquiry ready to send. If it does not, please email us at ${c.email}.`);
     return;
   }
   submitButton.disabled=true;submitButton.classList.add("is-loading");
-  submitButton.querySelector(".button-label").textContent="Sending…";
+  submitButton.querySelector(".button-label").textContent="Submitting…";
   try{
     // Apps Script web apps can't answer CORS preflights, so the JSON goes as text/plain there
     const appsScript=c.inquiry.provider==="apps-script";
@@ -331,12 +320,12 @@ form.addEventListener("submit",async e=>{
     if(json.ok===false&&json.error){showStatus("error",json.error);return}
     if(!res.ok||json.ok===false||json.success===false||json.success==="false")throw new Error(json.message||res.statusText);
     form.reset();
-    showStatus("success",`Thank you for considering Ave Ludum Studio. Your project inquiry has been received. We'll review your requirements and get back to you.${json.id?` Your reference number is ${json.id}.`:""}`);
+    showStatus("success",`Thank you for considering Ave Ludum Studio. Your inquiry has been received; our team will review your requirements and be in touch.${json.id?` Your reference number is ${json.id}.`:""}`);
   }catch(err){
-    showStatus("error",`Sorry, your inquiry couldn't be sent just now. Please try again, or email us at ${c.email}.`);
+    showStatus("error",`We were unable to submit your inquiry. Please try again, or email us at ${c.email}.`);
   }finally{
     submitButton.disabled=false;submitButton.classList.remove("is-loading");
-    submitButton.querySelector(".button-label").textContent="Send Inquiry";
+    submitButton.querySelector(".button-label").textContent="Submit Inquiry";
   }
 });
 
@@ -347,8 +336,7 @@ $("#visitAddress").innerHTML=loc.address.join("<br>");
 $("#visitLink").href=loc.mapsUrl;
 $("#visitMap").src=loc.embedUrl;
 
-// Chapters: each section is a screen; arrows, the rail, the header nav and the
-// keyboard move between them, and ordinary scrolling still works (CSS snaps gently).
+// Sections: the side rail (wide screens) and the header nav track the section in view.
 const chapters=[...document.querySelectorAll(".chapter")];
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let current=0;
@@ -377,17 +365,7 @@ setCurrent(0);
 
 $("#chapterPrev").addEventListener("click",()=>goTo(current-1));
 $("#chapterNext").addEventListener("click",()=>goTo(current+1));
-document.addEventListener("click",e=>{if(e.target.closest("[data-go='next']"))goTo(current+1)});
 
-// Up/down arrows jump a whole chapter once you've reached its edge;
-// inside a tall chapter they scroll normally so nothing gets skipped.
-document.addEventListener("keydown",e=>{
-  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||document.querySelector("dialog[open]"))return;
-  if(e.target.closest("input,textarea,select,[contenteditable],iframe"))return;
-  const r=chapters[current].getBoundingClientRect(),header=$(".site-header").offsetHeight;
-  if(e.key==="ArrowDown"&&r.bottom<=innerHeight+4&&current<chapters.length-1){e.preventDefault();goTo(current+1)}
-  if(e.key==="ArrowUp"&&r.top>=header-4&&current>0){e.preventDefault();goTo(current-1)}
-});
 
 // Fade content in as each chapter arrives (skipped for reduced motion)
 if(!reduceMotion){

@@ -17,7 +17,7 @@ $("#serviceAreas").innerHTML=c.whatWeDo.map((s,i)=>`
   </section>`).join("");
 
 $("#offersNote").textContent=c.showPrices
-  ?"Prices are starting estimates, not fixed packages. The final quotation depends on your requirements, complexity, deliverables and timeline."
+  ?"Prices shown are starting estimates rather than fixed packages. Final quotations reflect your requirements, complexity, deliverables and timeline."
   :"Every project is quoted individually, based on your requirements, complexity, deliverables and timeline.";
 $("#packages").innerHTML=c.offers.map(o=>`
   <article class="package" id="${o.id}">

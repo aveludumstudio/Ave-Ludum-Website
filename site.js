@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s),c=window.siteContent;
 // Theme
 const root=document.documentElement,themeColor=$("#themeColor");
 const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-const syncThemeColor=()=>themeColor.setAttribute("content",isDark()?"#121212":"#fbf6ea");
+const syncThemeColor=()=>themeColor.setAttribute("content",isDark()?"#080d18":"#f6f5f1");
 syncThemeColor();
 $("#themeToggle").addEventListener("click",()=>{
   const next=isDark()?"light":"dark";

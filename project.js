@@ -11,8 +11,8 @@ if(index<0){
   // keep unknown project links out of search results
   const robots=document.createElement("meta");robots.name="robots";robots.content="noindex";document.head.append(robots);
   $("#case").innerHTML=`<section class="shell page-hero"><h1>Project not found</h1>
-    <p class="lead">That project link doesn't match anything in our portfolio. It may have been renamed.</p>
-    <a class="button" href="index.html#work">See All Work</a></section>`;
+    <p class="lead">This link does not match a project in our portfolio. The project may have been renamed or removed.</p>
+    <a class="button" href="index.html#work">View All Work</a></section>`;
   return;
 }
 
@@ -39,11 +39,11 @@ const sections=[
   ["Overview",`<p>${p.description}</p>`],
   ["The challenge",cs.challenge&&`<p>${cs.challenge}</p>`],
   ["Our approach",cs.approach&&`<p>${cs.approach}</p>`],
-  ["Interactive features",cs.features&&`<ul class="check-list">${cs.features.map(f=>`<li>${f}</li>`).join("")}</ul>`],
+  ["Key features",cs.features&&`<ul class="check-list">${cs.features.map(f=>`<li>${f}</li>`).join("")}</ul>`],
   ["Technology",`<ul class="tech-list">${p.stack.map(t=>`<li>${t}</li>`).join("")}</ul>`],
   ["Project status",statusText&&`<p>${statusText}</p>`],
   ["Client feedback",cs.feedback&&`<blockquote class="case-quote"><p>“${cs.feedback.quote}”</p><footer>${cs.feedback.source}</footer></blockquote>`],
-  ["What Ave Ludum contributed",cs.contribution&&`<p>${cs.contribution}</p>`]
+  ["Our contribution",cs.contribution&&`<p>${cs.contribution}</p>`]
 ].filter(([,body])=>body);
 const prev=c.work[(index-1+c.work.length)%c.work.length],next=c.work[(index+1)%c.work.length];
 const isOriginal=p.kind==="Original IP";
@@ -51,7 +51,7 @@ const clips=media.filter(m=>m.video).length,stills=media.length-clips;
 
 $("#case").innerHTML=`
   <header class="shell case-head">
-    <a class="case-back" href="index.html#work">← All work</a>
+    <a class="case-back" href="index.html#work">← All projects</a>
     <p class="eyebrow">Case study · ${p.type}</p>
     <h1>${p.title}</h1>
     ${badges?`<p class="case-badges">${badges}</p>`:""}
@@ -97,15 +97,15 @@ $("#case").innerHTML=`
         <p>${p.download.note}</p>
       </div>`:""}
       <div class="case-cta">
-        <p>${isOriginal?"Have a story or idea you'd like to turn into a game?":"Need something like this for your team or clients?"}</p>
-        <a class="button" href="index.html?type=${encodeURIComponent(p.category==="Games"?"Game Development":p.category==="3D"?"Interactive 3D Application":"VR / Simulation")}#contact">${isOriginal?"Discuss Your Idea":"Start a Similar Project"}</a>
-        <a class="link" href="services.html">See services &amp; pricing</a>
+        <p>${isOriginal?"Developing a story or concept into a game?":"Planning a similar solution for your organization?"}</p>
+        <a class="button" href="index.html?type=${encodeURIComponent(p.category==="Games"?"Game Development":p.category==="3D"?"Interactive 3D Application":"VR / Simulation")}#contact">${isOriginal?"Discuss Your Concept":"Start a Similar Project"}</a>
+        <a class="link" href="services.html">Services and pricing</a>
       </div>
     </aside>
   </div>
 
   ${p.history?`<section class="shell case-history" aria-labelledby="historyTitle">
-    <p class="eyebrow">How it evolved</p>
+    <p class="eyebrow">Evolution</p>
     <h2 id="historyTitle">Development history</h2>
     <ol class="history-list">${p.history.map(h=>`<li>
       <h3>${h.label}</h3>
@@ -116,11 +116,11 @@ $("#case").innerHTML=`
 
   ${cs.character?`<section class="case-character" aria-labelledby="characterTitle">
     <div class="shell">
-      <p class="eyebrow">Character</p>
-      <h2 id="characterTitle">Meet ${cs.character.name}</h2>
+      <p class="eyebrow">Character design</p>
+      <h2 id="characterTitle">${cs.character.name}</h2>
       <p class="case-character-text">${cs.character.text}</p>
       <ul class="turnaround">${cs.character.turnaround.map(([src,label])=>`<li><img src="${src}" alt="${cs.character.name}, ${label.toLowerCase()} view" loading="lazy" decoding="async"><span>${label}</span></li>`).join("")}</ul>
-      <h3>Expressions</h3>
+      <h3>Expression sheet</h3>
       <ul class="expressions" id="expressions">${cs.character.expressions.map(([src,label])=>`<li><img src="${src}" alt="${cs.character.name}, ${label.toLowerCase()}" loading="lazy" decoding="async"><span>${label}</span></li>`).join("")}</ul>
     </div>
   </section>`:""}
