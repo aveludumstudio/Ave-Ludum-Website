@@ -313,6 +313,8 @@ offers:[
   includes:["Interactive learning experiences","Educational games","Virtual laboratory concepts","Interactive assessments","Simulation-based learning"]},
  {id:"vr-training-poc",title:"VR Training Proof of Concept",for:"Corporate training providers, universities and industrial clients",price:6000000,priceUsd:1000,type:"VR / Simulation",
   includes:["VR interaction","Scenario-based learning","Basic training workflows","Demonstration builds","Hardware-specific development where supported"]},
+ {id:"custom-vr-simulation",title:"Custom VR Simulation",for:"Corporate training teams, industrial clients and agencies",price:25000000,priceUsd:4000,type:"VR / Simulation",
+  includes:["Multiple training scenarios","Custom 3D environment","Guided training workflows","Testing on the agreed VR headset","Final build and handover"]},
  {id:"unity-support",title:"Unity Technical Support",for:"Independent developers, startups and small development teams",price:250000,priceUsd:40,unit:"/ hour",type:"Unity Technical Support",
   includes:["Debugging","Performance optimization","C# scripting","Project architecture","Unity troubleshooting"]}
 ],
